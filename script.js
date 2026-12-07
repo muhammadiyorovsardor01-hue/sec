@@ -331,7 +331,8 @@
 
   // --- 3. Senior Prompt Blueprints ---
   const BLUEPRINTS = {
-    arch: `// SYSTEM ROLE: Senior AI Product Architect
+    uz: {
+      arch: `// SYSTEM ROLE: Senior AI Product Architect
 [KONTEKST]
 Maqsad: G'oyani 48 soatda production MVP ga aylantirish.
 Platforma: Web PWA / Mobile / Desktop.
@@ -346,7 +347,7 @@ Platforma: Web PWA / Mobile / Desktop.
 - Architecture Diagram (Mermaid)
 - Core Data Schema (JSON)
 - Execution Checklist (P0 -> P2)`,
-    eval: `// SYSTEM ROLE: Gemini Multimodal Evaluator
+      eval: `// SYSTEM ROLE: Gemini Multimodal Evaluator
 [INPUT]
 - Task Type: DET Speaking / Interactive Writing
 - Audio / Essay Payload + Target CEFR Rubric
@@ -357,16 +358,55 @@ Platforma: Web PWA / Mobile / Desktop.
 3. Faqat 3 ta aniq yaxshilash nuqtasini misol bilan ko'rsat.
 
 [CONSTRAINT]
-Strict JSON output only. Zero hallucinated scores.`,
-    ship: `// SYSTEM ROLE: Autonomous Release Engineer
+Faqat qat'iy JSON formati. Taxminiy bo'lmagan aniq mezonlar.`,
+      ship: `// SYSTEM ROLE: Autonomous Release Engineer
 [PIPELINE]
-1. Lint & Syntax Check -> Zero warnings
-2. Security Scan -> No leaked keys or hardcoded tokens
-3. Production Build -> Minified assets / Signed APK
+1. Lint & Syntax Check -> Nol ogohlantirish
+2. Security Scan -> Yashirin kalitlar sizib chiqishini tekshirish
+3. Production Build -> Minifikatsiya / Imzolangan APK
 4. Auto-Deploy -> GitHub Actions -> Pages / Releases
 
 [VERIFICATION]
-Har bir release SHA-256 checksum va live smoke-test bilan tasdiqlansin.`
+Har bir release SHA-256 checksum va jonli smoke-test bilan tasdiqlansin.`
+    },
+    en: {
+      arch: `// SYSTEM ROLE: Senior AI Product Architect
+[CONTEXT]
+Goal: Turn a raw concept into a production MVP in 48 hours.
+Target: Web PWA / Mobile / Desktop.
+
+[OBJECTIVES]
+1. Distill the core user pain point into 1 sharp sentence.
+2. Design a minimal, extensible data schema.
+3. Specify strict Input/Output contracts per module.
+4. Keep architecture lean with zero bloat dependencies.
+
+[OUTPUT FORMAT]
+- Architecture Diagram (Mermaid)
+- Core Data Schema (JSON)
+- Execution Checklist (P0 -> P2)`,
+      eval: `// SYSTEM ROLE: Gemini Multimodal Evaluator
+[INPUT]
+- Task Type: DET Speaking / Interactive Writing
+- Audio / Essay Payload + Target CEFR Rubric
+
+[EVALUATION PIPELINE]
+1. Evaluate grammar, lexical range, and discourse coherence.
+2. Compute calibrated 10–160 score & CEFR mapping.
+3. Return top 3 actionable upgrades with concrete examples.
+
+[CONSTRAINT]
+Strict JSON output only. Zero hallucinated scores.`,
+      ship: `// SYSTEM ROLE: Autonomous Release Engineer
+[PIPELINE]
+1. Lint & Syntax Check -> Zero warnings
+2. Security Scan -> Verify zero leaked secrets/tokens
+3. Production Build -> Minified bundle / Signed APK
+4. Auto-Deploy -> GitHub Actions -> Pages / Releases
+
+[VERIFICATION]
+Verify every release with SHA-256 checksums and live smoke checks.`
+    }
   };
 
   // --- Helper: Toast ---
@@ -413,6 +453,19 @@ Har bir release SHA-256 checksum va live smoke-test bilan tasdiqlansin.`
           ? "Loyiha, bo'lim yoki buyruq qidiring..."
           : 'Search projects, sections, or actions...';
     }
+
+    const msgName = document.getElementById('msg-name');
+    const msgBody = document.getElementById('msg-body');
+    if (msgName) msgName.placeholder = lang === 'uz' ? 'Azizbek' : 'Alex';
+    if (msgBody) {
+      msgBody.placeholder =
+        lang === 'uz'
+          ? "Salom Sardor, AI loyiha bo'yicha gaplashsak..."
+          : 'Hi Sardor, let’s collaborate on an AI project...';
+    }
+
+    const paCodeEl = document.getElementById('pa-code');
+    if (paCodeEl) paCodeEl.textContent = BLUEPRINTS[lang][activeBlueprint];
   }
 
   document.getElementById('lang-toggle')?.addEventListener('click', () => {
@@ -809,7 +862,7 @@ Har bir release SHA-256 checksum va live smoke-test bilan tasdiqlansin.`
   // Prompt Architect
   const paCode = document.getElementById('pa-code');
   const paTabs = document.getElementById('pa-tabs');
-  if (paCode) paCode.textContent = BLUEPRINTS.arch;
+  if (paCode) paCode.textContent = BLUEPRINTS[currentLang].arch;
 
   paTabs?.addEventListener('click', (e) => {
     const tab = e.target.closest('.pa-tab');
@@ -817,11 +870,15 @@ Har bir release SHA-256 checksum va live smoke-test bilan tasdiqlansin.`
     paTabs.querySelectorAll('.pa-tab').forEach((t) => t.classList.remove('active'));
     tab.classList.add('active');
     activeBlueprint = tab.dataset.bp;
-    paCode.textContent = BLUEPRINTS[activeBlueprint];
+    paCode.textContent = BLUEPRINTS[currentLang][activeBlueprint];
   });
 
   document.getElementById('copy-blueprint')?.addEventListener('click', () => {
-    copyText(BLUEPRINTS[activeBlueprint], 'Prompt shabloni nusxalandi ✓', 'Blueprint copied ✓');
+    copyText(
+      BLUEPRINTS[currentLang][activeBlueprint],
+      'Prompt shabloni nusxalandi ✓',
+      'Blueprint copied ✓'
+    );
   });
 
   // --- 13. Email Copy & Quick Composer ---
