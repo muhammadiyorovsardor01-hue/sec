@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sardor — AI Systems &amp; Product Engineer</title>
+  <meta name="description" content="Sardor Muhammadiyorov — AI Systems &amp; Product Engineer. Real shipped Web, Android &amp; Windows products built with Gemini AI, Prompt Architecture, TypeScript, and modern automation." />
+  <meta name="theme-color" content="#050507" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sardor — AI Systems &amp; Product Engineer" />
+  <meta property="og:description" content="4+ shipped Web, Android &amp; Windows applications powered by Gemini AI orchestration and clean engineering." />
+  <meta property="og:url" content="https://muhammadiyorovsardor01-hue.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2300f5a0' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%2300f5a0'%3ES.%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Boot Reveal -->
+  <div class="boot-screen" id="boot-screen" aria-hidden="true">
+    <div class="boot-inner">
+      <span class="boot-code">SARDOR.AI // SYS_INIT</span>
+      <div class="boot-bar"><span class="boot-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Ambient Obsidian Glows & Film Grain -->
+  <div class="ambient-glow ambient-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-2" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Floating Glass Pill Navigation -->
+  <header class="nav-wrap">
+    <nav class="nav-pill" aria-label="Asosiy navigatsiya">
+      <a href="#hero" class="brand">
+        <span class="brand-dot"></span>
+        <span>SARDOR<span class="brand-sep">//</span><span class="brand-ai">AI</span></span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#about" data-nav="about" data-i18n="nav.about">Haqimda</a>
+        <a href="#projects" data-nav="projects" data-i18n="nav.projects">Loyihalar</a>
+        <a href="#terminal" data-nav="terminal" data-i18n="nav.terminal">AI Shell</a>
+        <a href="#process" data-nav="process" data-i18n="nav.process">Jarayon</a>
+        <a href="#contact" data-nav="contact" data-i18n="nav.contact">Aloqa</a>
+      </div>
+
+      <div class="nav-controls">
+        <span class="nav-clock" title="Tashkent Time (UTC+5)">
+          <span class="clock-dot"></span>
+          <span id="nav-time">--:--</span>
+          <span class="clock-tz">UZT</span>
+        </span>
+        <button type="button" class="ctrl-btn lang-btn" id="lang-toggle" aria-label="Tilni almashtirish">
+          <span id="lang-label">UZ</span>
+        </button>
+        <button type="button" class="ctrl-btn cmd-btn" id="cmd-trigger" aria-label="Command Palette">
+          <span>⌘K</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menyuni ochish" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill reveal">
+            <span class="beacon"></span>
+            <span data-i18n="hero.badge">AI Loyihalar va Hamkorlik uchun ochiq</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            <span class="hero-name">SARDOR</span>
+            <span class="hero-role gradient-text" data-i18n="hero.headline">AI TIZIMLAR VA MAHSULOT MUHANDISI</span>
+          </h1>
+
+          <p class="hero-sub reveal" data-i18n="hero.sub">
+            Men shunchaki prompt yozmayman — sun'iy intellekt orkestratsiyasi, toza arxitektura va
+            zamonaviy texnologiyalar orqali Web, Android hamda Windows uchun real ishlaydigan mahsulotlar yarataman.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="#projects" class="btn btn-primary btn-magnetic" data-i18n="hero.ctaProjects">Loyihalarni ko'rish</a>
+            <a href="#terminal" class="btn btn-ghost btn-magnetic" data-i18n="hero.ctaShell">AI Shell-ni ishga tushirish</a>
+          </div>
+
+          <div class="hero-meta reveal">
+            <button type="button" class="email-copy-pill" id="hero-copy-email" data-copy="muhammadiyorovsardor01@gmail.com">
+              <span class="mono-tag">EMAIL</span>
+              <span>muhammadiyorovsardor01@gmail.com</span>
+              <span class="copy-hint" data-i18n="common.copy">Nusxalash</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="sphere-stage">
+            <canvas id="sphere-canvas" aria-label="Interactive 3D AI Neural Sphere"></canvas>
+            <div class="telemetry-badge tb-1">
+              <span class="tb-dot"></span>
+              <span data-i18n="hero.tb1">4+ SHIPPED APPS</span>
+            </div>
+            <div class="telemetry-badge tb-2">
+              <span class="tb-dot amber"></span>
+              <span>GEMINI 2.5 • LLMs</span>
+            </div>
+            <div class="telemetry-badge tb-3">
+              <span class="tb-dot"></span>
+              <span>WEB • ANDROID • WIN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC MARQUEE STRIP -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>GEMINI 2.5 FLASH</span>
+        <span class="sep">✦</span>
+        <span>PROMPT ARCHITECTURE</span>
+        <span class="sep">✦</span>
+        <span>AI ORCHESTRATION</span>
+        <span class="sep">✦</span>
+        <span>SING-BOX &amp; XRAY</span>
+        <span class="sep">✦</span>
+        <span>FIREBASE CLOUD</span>
+        <span class="sep">✦</span>
+        <span>TYPESCRIPT &amp; VITE</span>
+        <span class="sep">✦</span>
+        <span>ANDROID NDK / APK</span>
+        <span class="sep">✦</span>
+        <span>PWA ARCHITECTURE</span>
+        <span class="sep">✦</span>
+        <span>GITHUB ACTIONS CI/CD</span>
+        <span class="sep">✦</span>
+        <!-- Duplicate for seamless loop -->
+        <span>GEMINI 2.5 FLASH</span>
+        <span class="sep">✦</span>
+        <span>PROMPT ARCHITECTURE</span>
+        <span class="sep">✦</span>
+        <span>AI ORCHESTRATION</span>
+        <span class="sep">✦</span>
+        <span>SING-BOX &amp; XRAY</span>
+        <span class="sep">✦</span>
+        <span>FIREBASE CLOUD</span>
+        <span class="sep">✦</span>
+        <span>TYPESCRIPT &amp; VITE</span>
+        <span class="sep">✦</span>
+        <span>ANDROID NDK / APK</span>
+        <span class="sep">✦</span>
+        <span>PWA ARCHITECTURE</span>
+        <span class="sep">✦</span>
+        <span>GITHUB ACTIONS CI/CD</span>
+        <span class="sep">✦</span>
+      </div>
+    </div>
+
+    <!-- ENGINEERING DNA BENTO GRID -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="about.tag">01 // ENGINEERING DNA</span>
+          <h2 data-i18n="about.title">G'oyadan tayyor mahsulotgacha — tez va tizimli</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Philosophy (7 cols) -->
+          <article class="bento-card span-7 spotlight reveal">
+            <div class="card-kicker" data-i18n="about.card1Kicker">YONDASHUV VA FALSAFA</div>
+            <h3 data-i18n="about.card1Title">AI — shunchaki chat emas, to'liq ishlab chiqarish kuchaytirgichi</h3>
+            <p data-i18n="about.card1Text1">
+              Ko'pchilik sun'iy intellektdan oddiy savol-javob uchun foydalanadi. Men esa AI modellarini
+              mahsulot arxitekturasiga integratsiya qilaman: adaptiv imtihon tizimlari, real-vaqt ovoz va insho
+              baholash quvurlari, kross-platforma tarmoq klientlari va avtonom CI/CD oqimlari shular jumlasidan.
+            </p>
+            <p data-i18n="about.card1Text2">
+              Har bir loyiha — foydalanuvchi muammosini aniq hal qiladigan, tezkor va barqaror ishlaydigan real tizim.
+            </p>
+          </article>
+
+          <!-- Card 2: Animated Counters (5 cols) -->
+          <article class="bento-card span-5 spotlight reveal">
+            <div class="card-kicker" data-i18n="about.card2Kicker">ASOSIY KO'RSATKICHLAR</div>
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <div class="metric-val"><span class="counter" data-target="4">0</span>+</div>
+                <div class="metric-lbl" data-i18n="about.m1">Real Mahsulotlar</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-val"><span class="counter" data-target="13">0</span></div>
+                <div class="metric-lbl" data-i18n="about.m2">AI Imtihon Moduli</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-val"><span class="counter" data-target="3">0</span></div>
+                <div class="metric-lbl" data-i18n="about.m3">Platforma (Web/And/Win)</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-val"><span class="counter" data-target="100">0</span>%</div>
+                <div class="metric-lbl" data-i18n="about.m4">Natijaga Yo'nalganlik</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: SVG Capability Radar (6 cols) -->
+          <article class="bento-card span-6 spotlight reveal">
+            <div class="card-kicker" data-i18n="about.card3Kicker">TEXNIK PROFIL RADARI</div>
+            <div class="radar-layout">
+              <svg class="radar-svg" viewBox="0 0 280 250" role="img" aria-label="Capability Radar Chart">
+                <!-- Concentric Pentagons -->
+                <polygon points="140,28 232,95 197,203 83,203 48,95" class="radar-ring" />
+                <polygon points="140,56 205,103 180,180 100,180 75,103" class="radar-ring" />
+                <polygon points="140,84 178,112 164,157 116,157 102,112" class="radar-ring" />
+                <polygon points="140,112 152,121 147,135 133,135 128,121" class="radar-ring" />
+                <!-- Axis Lines -->
+                <line x1="140" y1="125" x2="140" y2="28" class="radar-axis" />
+                <line x1="140" y1="125" x2="232" y2="95" class="radar-axis" />
+                <line x1="140" y1="125" x2="197" y2="203" class="radar-axis" />
+                <line x1="140" y1="125" x2="83" y2="203" class="radar-axis" />
+                <line x1="140" y1="125" x2="48" y2="95" class="radar-axis" />
+                <!-- Data Polygon -->
+                <polygon points="140,34 224,98 188,191 91,191 58,99" class="radar-area" />
+                <!-- Vertices -->
+                <circle cx="140" cy="34" r="4" class="radar-pt" />
+                <circle cx="224" cy="98" r="4" class="radar-pt" />
+                <circle cx="188" cy="191" r="4" class="radar-pt" />
+                <circle cx="91" cy="191" r="4" class="radar-pt" />
+                <circle cx="58" cy="99" r="4" class="radar-pt" />
+                <!-- Labels -->
+                <text x="140" y="16" text-anchor="middle" class="radar-lbl">AI Orchestration</text>
+                <text x="238" y="92" text-anchor="start" class="radar-lbl">Prompt</text>
+                <text x="204" y="220" text-anchor="middle" class="radar-lbl">Automation / CI</text>
+                <text x="76" y="220" text-anchor="middle" class="radar-lbl">Multi-Platform</text>
+                <text x="42" y="92" text-anchor="end" class="radar-lbl">Product UX</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 4: Live Telemetry & AI Toolkit (6 cols) -->
+          <article class="bento-card span-6 spotlight reveal">
+            <div class="card-kicker" data-i18n="about.card4Kicker">JONLI TELEMETRIYA VA STEK</div>
+            <div class="telemetry-panel">
+              <div class="tashkent-clock">
+                <span class="mono-label">TASHKENT // UTC+5</span>
+                <div class="big-clock" id="bento-clock">00:00:00</div>
+              </div>
+              <div class="toolkit-block">
+                <span class="mono-label" data-i18n="about.toolkitLabel">ASOSIY AI &amp; MUHANDISLIK VOSITALARI</span>
+                <div class="toolkit-pills">
+                  <span>Gemini 2.5 API</span>
+                  <span>Claude</span>
+                  <span>ChatGPT</span>
+                  <span>Antigravity / Cursor</span>
+                  <span>TypeScript</span>
+                  <span>Firebase</span>
+                  <span>GitHub Actions</span>
+                  <span>Android NDK</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAGSHIP SHIPPED PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="projects.tag">02 // SHIPPED PRODUCTS</span>
+          <h2 data-i18n="projects.title">Ishlab chiqarilgan real loyihalar</h2>
+          <p class="section-sub" data-i18n="projects.sub">
+            Har bir kartani bosing — arxitektura, texnik yechimlar va jonli GitHub havolalarini ko'rasiz.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: DET Prep Studio -->
+          <article class="project-card spotlight reveal" data-project="det" tabindex="0" role="button">
+            <div class="project-mockup mock-det">
+              <div class="mock-bar">
+                <span class="mock-pill accent">GEMINI 2.5 FLASH</span>
+                <span class="mock-pill">CEFR C1</span>
+              </div>
+              <div class="det-center">
+                <svg class="score-ring" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="34" class="ring-bg" />
+                  <circle cx="40" cy="40" r="34" class="ring-fg" />
+                  <text x="40" y="44" text-anchor="middle" class="ring-val">135</text>
+                </svg>
+                <div class="det-bars">
+                  <div class="det-bar-row"><span>Literacy</span><div class="bar-track"><div style="width:86%"></div></div></div>
+                  <div class="det-bar-row"><span>Comprehension</span><div class="bar-track"><div style="width:90%"></div></div></div>
+                  <div class="det-bar-row"><span>Production</span><div class="bar-track"><div style="width:82%"></div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="proj.det.cat">AI EDTECH SIMULATOR</span>
+                <span class="project-arrow">↗</span>
+              </div>
+              <h3>DET Prep Studio</h3>
+              <p data-i18n="proj.det.short">
+                13 turdagi Duolingo English Test topshiriqlari, adaptiv qiyinlik va Gemini AI orqali real ovoz hamda insho baholash tizimi.
+              </p>
+              <div class="project-tags">
+                <span>Gemini AI</span><span>Web Audio</span><span>Adaptive 10–160</span><span>UZ / EN</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: ZedRay PRO -->
+          <article class="project-card spotlight reveal" data-project="zedray" tabindex="0" role="button">
+            <div class="project-mockup mock-zed">
+              <div class="mock-bar">
+                <span class="mock-pill accent">● CONNECTED • 24ms</span>
+                <span class="mock-pill amber">.UZ BYPASS ON</span>
+              </div>
+              <div class="zed-center">
+                <div class="zed-shield">
+                  <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+                    <path d="M24 4L8 10V22C8 32.5 14.8 41.9 24 45C33.2 41.9 40 32.5 40 22V10L24 4Z" stroke="#00f5a0" stroke-width="2.5" fill="rgba(0,245,160,0.12)"/>
+                    <path d="M17 24L22 29L31 19" stroke="#00f5a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="zed-specs">
+                  <div><code>VLESS + REALITY</code></div>
+                  <div class="muted-line">TUN MTU 9000 • WinTun &amp; Android</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="proj.zed.cat">CROSS-PLATFORM NETWORKING</span>
+                <span class="project-arrow">↗</span>
+              </div>
+              <h3>ZedRay PRO</h3>
+              <p data-i18n="proj.zed.short">
+                Windows va Android uchun VLESS/REALITY VPN mijozi: Sing-box, Xray-core, tizimli TUN rejimi va .uz saytlar uchun aqlli bypass.
+              </p>
+              <div class="project-tags">
+                <span>Sing-box</span><span>Xray-core</span><span>Android APK</span><span>C# / NDK</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Easy Chinese -->
+          <article class="project-card spotlight reveal" data-project="chinese" tabindex="0" role="button">
+            <div class="project-mockup mock-cn">
+              <div class="mock-bar">
+                <span class="mock-pill accent">HSK 1–5 &amp; HSK 3.0</span>
+                <span class="mock-pill">CLOUD SYNC ✓</span>
+              </div>
+              <div class="cn-center">
+                <div class="hanzi-box">学</div>
+                <div class="cn-info">
+                  <div class="cn-pinyin">xué • o'rganmoq</div>
+                  <div class="bar-track"><div style="width:74%"></div></div>
+                  <div class="muted-line">Hanzi Stroke • Audio • Firebase</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="proj.cn.cat">PWA &amp; GOOGLE PLAY RELEASE</span>
+                <span class="project-arrow">↗</span>
+              </div>
+              <h3>Easy Chinese</h3>
+              <p data-i18n="proj.cn.short">
+                HSK 1–5 xitoy tili platformasi: flechkartalar, nutq mashqlari, ieroglif yozish va Firebase bulutli sinxronizatsiyasi.
+              </p>
+              <div class="project-tags">
+                <span>PWA</span><span>Firebase Auth</span><span>Google Play</span><span>Speech API</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: GymNotes -->
+          <article class="project-card spotlight reveal" data-project="gym" tabindex="0" role="button">
+            <div class="project-mockup mock-gym">
+              <div class="mock-bar">
+                <span class="mock-pill amber">NEW PR ★</span>
+                <span class="mock-pill">REST 01:30</span>
+              </div>
+              <div class="gym-center">
+                <div class="gym-lift">
+                  <div class="gym-ex">Bench Press</div>
+                  <div class="gym-nums">90 kg × 8 reps</div>
+                </div>
+                <svg class="timer-ring" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" class="ring-bg" />
+                  <circle cx="32" cy="32" r="26" class="ring-amber" />
+                  <text x="32" y="36" text-anchor="middle" class="ring-sm">01:30</text>
+                </svg>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="proj.gym.cat">TYPESCRIPT + VITE PWA</span>
+                <span class="project-arrow">↗</span>
+              </div>
+              <h3>GymNotes</h3>
+              <p data-i18n="proj.gym.short">
+                Zalda mashqlar, shaxsiy rekordlar (PR), avtomatik dam olish taymeri va YouTube texnika qo'llanmalarini boshqaruvchi PWA.
+              </p>
+              <div class="project-tags">
+                <span>TypeScript</span><span>Vite</span><span>GitHub Pages</span><span>Offline PWA</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE AI SHELL & PROMPT ARCHITECT -->
+    <section id="terminal" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="shell.tag">03 // INTERACTIVE AI SHELL</span>
+          <h2 data-i18n="shell.title">Terminal va Senior Prompt Arxitekturasi</h2>
+        </div>
+
+        <div class="shell-grid">
+          <!-- Left: Live Terminal -->
+          <div class="terminal-window bento-card reveal">
+            <div class="term-chrome">
+              <div class="term-dots">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              </div>
+              <span class="term-title">sardor@ai-os:~</span>
+              <span class="term-badge">LIVE SHELL</span>
+            </div>
+
+            <div class="term-chips" id="term-chips">
+              <button type="button" data-cmd="whoami">whoami</button>
+              <button type="button" data-cmd="projects">projects</button>
+              <button type="button" data-cmd="stack">stack</button>
+              <button type="button" data-cmd="prompt">prompt</button>
+              <button type="button" data-cmd="contact">contact</button>
+              <button type="button" data-cmd="clear">clear</button>
+            </div>
+
+            <div class="term-output" id="term-output" aria-live="polite"></div>
+
+            <form class="term-input-row" id="term-form">
+              <span class="term-prompt">sardor@ai-os:~$</span>
+              <input type="text" id="term-input" autocomplete="off" spellcheck="false" placeholder="help, projects, stack..." aria-label="Terminal buyrug'i" />
+            </form>
+          </div>
+
+          <!-- Right: Senior Prompt Architect -->
+          <div class="prompt-architect bento-card reveal">
+            <div class="pa-head">
+              <span class="card-kicker" data-i18n="shell.paKicker">PROMPT ARCHITECT BLUEPRINTS</span>
+              <button type="button" class="copy-sm-btn" id="copy-blueprint" data-i18n="common.copy">Nusxalash</button>
+            </div>
+
+            <div class="pa-tabs" id="pa-tabs">
+              <button type="button" class="pa-tab active" data-bp="arch" data-i18n="shell.tab1">Arxitektura</button>
+              <button type="button" class="pa-tab" data-bp="eval" data-i18n="shell.tab2">Gemini Eval</button>
+              <button type="button" class="pa-tab" data-bp="ship" data-i18n="shell.tab3">Tezkor MVP</button>
+            </div>
+
+            <pre class="pa-code" id="pa-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS / ARCHITECTURE FLOW -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="process.tag">04 // ARCHITECTURE FLOW</span>
+          <h2 data-i18n="process.title">Men qanday ishlayman?</h2>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step bento-card spotlight reveal">
+            <span class="step-num">01</span>
+            <h3 data-i18n="process.s1t">Tahlil &amp; Arxitektura</h3>
+            <p data-i18n="process.s1d">Muammo mohiyati, foydalanuvchi oqimi va eng maqbul texnik stekni boshidanoq aniq belgilab olaman.</p>
+          </article>
+          <article class="process-step bento-card spotlight reveal">
+            <span class="step-num">02</span>
+            <h3 data-i18n="process.s2t">AI Orkestratsiya</h3>
+            <p data-i18n="process.s2d">Gemini, Claude va tuzilgan tizimli promptlar orqali kod, UX va mantiqni bir necha barobar tezroq quraman.</p>
+          </article>
+          <article class="process-step bento-card spotlight reveal">
+            <span class="step-num">03</span>
+            <h3 data-i18n="process.s3t">Real Mahsulot &amp; CI/CD</h3>
+            <p data-i18n="process.s3d">Web, Android APK yoki Windows buildlarigacha yetkazib, GitHub Actions bilan avtomatik deploy qilaman.</p>
+          </article>
+          <article class="process-step bento-card spotlight reveal">
+            <span class="step-num">04</span>
+            <h3 data-i18n="process.s4t">Optimallashtirish</h3>
+            <p data-i18n="process.s4d">Tezlik, xavfsizlik, xatolar nazorati va foydalanuvchi tajribasini doimiy o'lchab sayqallayman.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONUMENTAL CONTACT & FOOTER -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-box bento-card spotlight reveal">
+          <div class="contact-left">
+            <span class="section-tag" data-i18n="contact.tag">05 // INITIATE COLLABORATION</span>
+            <h2 class="contact-display" data-i18n="contact.title">Birga navbatdagi kuchli mahsulotni quramizmi?</h2>
+            <p class="contact-desc" data-i18n="contact.sub">
+              AI loyiha, veb-ilova, avtomatlashtirish yoki texnik hamkorlik bo'yicha to'g'ridan-to'g'ri bog'laning.
+            </p>
+
+            <div class="direct-links">
+              <a href="https://t.me/sardor_s08" target="_blank" rel="noopener noreferrer" class="direct-pill">
+                <span class="pill-k">TELEGRAM</span>
+                <span class="pill-v">@sardor_s08 ↗</span>
+              </a>
+              <a href="https://github.com/muhammadiyorovsardor01-hue" target="_blank" rel="noopener noreferrer" class="direct-pill">
+                <span class="pill-k">GITHUB</span>
+                <span class="pill-v">muhammadiyorovsardor01-hue ↗</span>
+              </a>
+              <button type="button" class="direct-pill" id="contact-copy-email" data-copy="muhammadiyorovsardor01@gmail.com">
+                <span class="pill-k">EMAIL</span>
+                <span class="pill-v">muhammadiyorovsardor01@gmail.com</span>
+              </button>
+            </div>
+          </div>
+
+          <form class="quick-composer" id="quick-composer">
+            <div class="composer-title" data-i18n="contact.formTitle">Tezkor xabar tayyorlash</div>
+            <label>
+              <span data-i18n="contact.nameLbl">Ismingiz</span>
+              <input type="text" id="msg-name" placeholder="Azizbek" required />
+            </label>
+            <label>
+              <span data-i18n="contact.msgLbl">G'oya yoki taklifingiz</span>
+              <textarea id="msg-body" rows="4" placeholder="Salom Sardor, AI loyiha bo'yicha gaplashsak..." required></textarea>
+            </label>
+            <div class="composer-actions">
+              <button type="submit" class="btn btn-primary" data-i18n="contact.sendTg">Telegramda ochish ↗</button>
+              <button type="button" class="btn btn-ghost" id="copy-msg-btn" data-i18n="contact.copyMsg">Matnni nusxalash</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> SARDOR MUHAMMADIYOROV — AI SYSTEMS &amp; PRODUCT ENGINEER</span>
+      <div class="footer-right">
+        <a href="https://github.com/muhammadiyorovsardor01-hue" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://t.me/sardor_s08" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="#hero" data-i18n="footer.top">Tepaga ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="case-modal" hidden>
+    <div class="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-title">
+      <button type="button" class="modal-close" id="case-close" aria-label="Yopish">✕</button>
+      <span class="section-tag" id="case-cat"></span>
+      <h3 id="case-title"></h3>
+      <p class="case-summary" id="case-summary"></p>
+
+      <div class="case-columns">
+        <div class="case-block">
+          <h4 data-i18n="modal.challenge">Muammo va Maqsad</h4>
+          <p id="case-challenge"></p>
+        </div>
+        <div class="case-block">
+          <h4 data-i18n="modal.arch">AI &amp; Texnik Arxitektura</h4>
+          <p id="case-arch"></p>
+        </div>
+      </div>
+
+      <div class="case-block">
+        <h4 data-i18n="modal.highlights">Asosiy Imkoniyatlar</h4>
+        <ul class="case-list" id="case-list"></ul>
+      </div>
+
+      <div class="case-stack" id="case-stack"></div>
+
+      <div class="case-actions" id="case-actions"></div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE (⌘K) -->
+  <div class="cmd-backdrop" id="cmd-palette" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-input-wrap">
+        <span class="cmd-icon">⌘K</span>
+        <input type="text" id="cmd-search" placeholder="Loyiha, bo'lim yoki buyruq qidiring..." autocomplete="off" />
+        <span class="cmd-esc">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
