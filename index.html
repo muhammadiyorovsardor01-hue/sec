@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" data-theme="emerald">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,26 +8,36 @@
   <meta name="theme-color" content="#050507" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Sardor — AI Systems &amp; Product Engineer" />
-  <meta property="og:description" content="4+ shipped Web, Android &amp; Windows applications powered by Gemini AI orchestration and clean engineering." />
+  <meta property="og:description" content="4+ shipped Web, Android &amp; Windows applications powered by Gemini AI orchestration and interactive engineering." />
   <meta property="og:url" content="https://muhammadiyorovsardor01-hue.github.io/sec/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2300f5a0' stroke-opacity='0.4' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%2300f5a0'%3ES.%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2300f5a0' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%2300f5a0'%3ES.%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Scroll Progress Beam -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Fluid Cursor (desktop fine pointers) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+
   <!-- Subtle Boot Reveal -->
   <div class="boot-screen" id="boot-screen" aria-hidden="true">
     <div class="boot-inner">
-      <span class="boot-code">MAGIC_UI // SARDOR.AI</span>
+      <span class="boot-code">SARDOR.AI // v4.0_MASTERPIECE</span>
       <div class="boot-bar"><span class="boot-fill"></span></div>
     </div>
   </div>
 
-  <!-- Ambient Obsidian Glows, Film Grain & Confetti Layer -->
+  <!-- Ambient Glows, Constellation, Film Grain & Confetti -->
   <div class="ambient-glow ambient-1" aria-hidden="true"></div>
   <div class="ambient-glow ambient-2" aria-hidden="true"></div>
+  <canvas id="bg-constellation" aria-hidden="true"></canvas>
   <div class="film-grain" aria-hidden="true"></div>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
@@ -45,6 +55,16 @@
           <span id="nav-time">--:--</span>
           <span class="clock-tz">UZT</span>
         </span>
+
+        <div class="theme-switcher" role="group" aria-label="Atmosphere Theme">
+          <button type="button" class="theme-dot active" data-set-theme="emerald" title="Emerald Matrix" aria-label="Emerald theme"></button>
+          <button type="button" class="theme-dot" data-set-theme="violet" title="Cyber Violet" aria-label="Violet theme"></button>
+          <button type="button" class="theme-dot" data-set-theme="amber" title="Solar Amber" aria-label="Amber theme"></button>
+        </div>
+
+        <button type="button" class="ctrl-btn sfx-btn active" id="sfx-toggle" aria-label="Sound Effects" title="Tactile UI SFX">
+          <span id="sfx-label">SFX: ON</span>
+        </button>
         <button type="button" class="ctrl-btn" id="lang-toggle" aria-label="Tilni almashtirish">
           <span id="lang-label">UZ</span>
         </button>
@@ -56,7 +76,7 @@
   </header>
 
   <main>
-    <!-- HERO SECTION: Retro Grid + Meteors + Shiny Badge + Aurora Text + Shimmer Button + Magic UI Globe -->
+    <!-- HERO SECTION -->
     <section id="hero" class="hero">
       <div class="retro-grid" aria-hidden="true">
         <div class="retro-grid-plane"></div>
@@ -73,7 +93,7 @@
 
           <h1 class="hero-title blur-fade" style="--delay: 80ms">
             <span class="hero-name">SARDOR</span>
-            <span class="hero-role aurora-text" data-i18n="hero.headline">AI TIZIMLAR VA MAHSULOT MUHANDISI</span>
+            <span class="hero-role aurora-text cipher-target" data-i18n="hero.headline">AI TIZIMLAR VA MAHSULOT MUHANDISI</span>
           </h1>
 
           <p class="hero-sub blur-fade" style="--delay: 150ms" data-i18n="hero.sub">
@@ -82,17 +102,17 @@
           </p>
 
           <div class="hero-actions blur-fade" style="--delay: 220ms">
-            <a href="#projects" class="btn-shimmer">
+            <a href="#projects" class="btn-shimmer" data-cursor="EXPLORE ↓">
               <span class="shimmer-bg" aria-hidden="true"></span>
               <span class="shimmer-content" data-i18n="hero.ctaProjects">Loyihalarni ko'rish</span>
             </a>
-            <a href="#terminal" class="btn-rainbow">
+            <a href="#terminal" class="btn-rainbow" data-cursor="RUN CLI">
               <span data-i18n="hero.ctaShell">AI Shell</span>
             </a>
           </div>
 
           <div class="hero-meta blur-fade" style="--delay: 280ms">
-            <button type="button" class="email-copy-pill" id="hero-copy-email" data-copy="muhammadiyorovsardor01@gmail.com">
+            <button type="button" class="email-copy-pill" id="hero-copy-email" data-copy="muhammadiyorovsardor01@gmail.com" data-cursor="COPY">
               <span class="mono-tag">EMAIL</span>
               <span>muhammadiyorovsardor01@gmail.com</span>
               <span class="copy-hint" data-i18n="common.copy">Nusxalash</span>
@@ -101,8 +121,8 @@
         </div>
 
         <div class="hero-visual blur-fade" style="--delay: 160ms">
-          <div class="globe-stage border-beam">
-            <canvas id="globe-canvas" aria-label="Magic UI 3D Dotted Globe"></canvas>
+          <div class="globe-stage border-beam" data-cursor="DRAG 3D">
+            <canvas id="globe-canvas" aria-label="Interactive 3D Holographic Dotted Globe"></canvas>
             <div class="telemetry-badge tb-1">
               <span class="tb-dot"></span>
               <span data-i18n="hero.tb1">4+ SHIPPED APPS</span>
@@ -120,7 +140,7 @@
       </div>
     </section>
 
-    <!-- EDGE-FADED DUAL-ROW KINETIC MARQUEE -->
+    <!-- DUAL-ROW EDGE-FADED MARQUEE -->
     <section class="marquee-section" aria-hidden="true">
       <div class="marquee-mask">
         <div class="marquee-row">
@@ -155,7 +175,7 @@
             <span class="mq-chip accent">WEB AUDIO API</span>
             <span class="mq-chip accent">WINTUN TUN MODE</span>
             <span class="mq-chip accent">GOOGLE PLAY RELEASE</span>
-            <span class="mq-chip accent">RETRO GRID &amp; SHADERS</span>
+            <span class="mq-chip accent">HOLOGRAPHIC 3D UI</span>
             <!-- Duplicate -->
             <span class="mq-chip accent">DET PREP STUDIO</span>
             <span class="mq-chip accent">ZEDRAY PRO VPN</span>
@@ -164,73 +184,68 @@
             <span class="mq-chip accent">WEB AUDIO API</span>
             <span class="mq-chip accent">WINTUN TUN MODE</span>
             <span class="mq-chip accent">GOOGLE PLAY RELEASE</span>
-            <span class="mq-chip accent">RETRO GRID &amp; SHADERS</span>
+            <span class="mq-chip accent">HOLOGRAPHIC 3D UI</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MAGIC UI ANIMATED SHOWCASE & ENGINEERING DNA -->
+    <!-- ENGINEERING DNA & MAGIC UI ARCHITECTURE -->
     <section id="about" class="section">
       <div class="container">
         <div class="section-head blur-fade">
           <span class="section-tag" data-i18n="about.tag">01 // MAGIC UI ARCHITECTURE &amp; DNA</span>
-          <h2 data-i18n="about.title">G'oyadan tayyor mahsulotgacha — jonli ekotizim</h2>
+          <h2 class="cipher-target" data-i18n="about.title">G'oyadan tayyor mahsulotgacha — jonli ekotizim</h2>
         </div>
 
         <div class="bento-grid">
-          <!-- Full-Width Animated Beam Architecture Card (12 cols) -->
+          <!-- Full-Width Interactive Animated Beam Card (12 cols) -->
           <article class="magic-card border-beam span-12 blur-fade" id="beam-card">
             <div class="beam-header">
               <div>
                 <div class="card-kicker" data-i18n="about.beamKicker">ANIMATED BEAM // AI ORCHESTRATION PIPELINE</div>
-                <h3 data-i18n="about.beamTitle">AI vositalardan real ko'p-platformali mahsulotlargacha oqim</h3>
+                <h3 data-i18n="about.beamTitle">AI vositalardan real ko'p-platformali mahsulotlargacha jonli oqim</h3>
               </div>
-              <span class="beam-hint" data-i18n="about.beamHint">Tugun ustiga olib boring</span>
+              <span class="beam-hint" data-i18n="about.beamHint">Mahsulot tugunini bosing →</span>
             </div>
 
             <div class="beam-diagram-wrap">
               <svg class="beam-svg" viewBox="0 0 840 280" role="img" aria-label="AI Orchestration Animated Beam Diagram">
                 <defs>
                   <linearGradient id="beamGradL" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#00f5a0" stop-opacity="0.1" />
-                    <stop offset="50%" stop-color="#00f5a0" stop-opacity="1" />
-                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.9" />
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.1" />
+                    <stop offset="50%" stop-color="var(--accent)" stop-opacity="1" />
+                    <stop offset="100%" stop-color="var(--cyan)" stop-opacity="0.9" />
                   </linearGradient>
                   <linearGradient id="beamGradR" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
-                    <stop offset="50%" stop-color="#ffb84d" stop-opacity="1" />
-                    <stop offset="100%" stop-color="#00f5a0" stop-opacity="0.2" />
+                    <stop offset="0%" stop-color="var(--cyan)" stop-opacity="0.9" />
+                    <stop offset="50%" stop-color="var(--accent-2)" stop-opacity="1" />
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.2" />
                   </linearGradient>
                 </defs>
 
-                <!-- Static Base Paths (Left -> Center) -->
                 <g class="beam-paths-base">
                   <path d="M 180 42 C 300 42, 310 140, 385 140" data-node="gemini" />
                   <path d="M 180 107 C 290 107, 310 140, 385 140" data-node="claude" />
                   <path d="M 180 173 C 290 173, 310 140, 385 140" data-node="prompt" />
                   <path d="M 180 238 C 300 238, 310 140, 385 140" data-node="cicd" />
-                  <!-- Right Base Paths (Center -> Products) -->
                   <path d="M 455 140 C 530 140, 540 42, 660 42" data-node="det" />
                   <path d="M 455 140 C 530 140, 540 107, 660 107" data-node="zedray" />
                   <path d="M 455 140 C 530 140, 540 173, 660 173" data-node="chinese" />
                   <path d="M 455 140 C 530 140, 540 238, 660 238" data-node="gym" />
                 </g>
 
-                <!-- Animated Light Beams -->
                 <g class="beam-paths-pulse">
                   <path class="beam-flow" d="M 180 42 C 300 42, 310 140, 385 140" stroke="url(#beamGradL)" style="--dur: 2.6s; --del: 0s" data-node="gemini" />
                   <path class="beam-flow" d="M 180 107 C 290 107, 310 140, 385 140" stroke="url(#beamGradL)" style="--dur: 2.9s; --del: -0.9s" data-node="claude" />
                   <path class="beam-flow" d="M 180 173 C 290 173, 310 140, 385 140" stroke="url(#beamGradL)" style="--dur: 2.5s; --del: -1.6s" data-node="prompt" />
                   <path class="beam-flow" d="M 180 238 C 300 238, 310 140, 385 140" stroke="url(#beamGradL)" style="--dur: 3.1s; --del: -0.4s" data-node="cicd" />
-
                   <path class="beam-flow" d="M 455 140 C 530 140, 540 42, 660 42" stroke="url(#beamGradR)" style="--dur: 2.7s; --del: -0.6s" data-node="det" />
                   <path class="beam-flow" d="M 455 140 C 530 140, 540 107, 660 107" stroke="url(#beamGradR)" style="--dur: 2.4s; --del: -1.2s" data-node="zedray" />
                   <path class="beam-flow" d="M 455 140 C 530 140, 540 173, 660 173" stroke="url(#beamGradR)" style="--dur: 3.0s; --del: -0.2s" data-node="chinese" />
                   <path class="beam-flow" d="M 455 140 C 530 140, 540 238, 660 238" stroke="url(#beamGradR)" style="--dur: 2.8s; --del: -1.9s" data-node="gym" />
                 </g>
 
-                <!-- Left Input Nodes -->
                 <g class="beam-node" data-node="gemini">
                   <rect x="24" y="22" width="156" height="40" rx="12" />
                   <text x="102" y="47" text-anchor="middle">Gemini 2.5 API</text>
@@ -248,7 +263,6 @@
                   <text x="102" y="243" text-anchor="middle">GitHub Actions</text>
                 </g>
 
-                <!-- Central Hub -->
                 <g class="beam-hub" data-node="hub">
                   <circle cx="420" cy="140" r="42" class="hub-halo" />
                   <circle cx="420" cy="140" r="34" class="hub-core" />
@@ -256,20 +270,19 @@
                   <text x="420" y="152" text-anchor="middle" class="hub-t2">AI CORE</text>
                 </g>
 
-                <!-- Right Product Nodes -->
-                <g class="beam-node right" data-node="det">
+                <g class="beam-node right clickable-node" data-node="det" data-open-project="det">
                   <rect x="660" y="22" width="156" height="40" rx="12" />
                   <text x="738" y="47" text-anchor="middle">DET Prep Studio</text>
                 </g>
-                <g class="beam-node right" data-node="zedray">
+                <g class="beam-node right clickable-node" data-node="zedray" data-open-project="zedray">
                   <rect x="660" y="87" width="156" height="40" rx="12" />
                   <text x="738" y="112" text-anchor="middle">ZedRay PRO</text>
                 </g>
-                <g class="beam-node right" data-node="chinese">
+                <g class="beam-node right clickable-node" data-node="chinese" data-open-project="chinese">
                   <rect x="660" y="153" width="156" height="40" rx="12" />
                   <text x="738" y="178" text-anchor="middle">Easy Chinese</text>
                 </g>
-                <g class="beam-node right" data-node="gym">
+                <g class="beam-node right clickable-node" data-node="gym" data-open-project="gym">
                   <rect x="660" y="218" width="156" height="40" rx="12" />
                   <text x="738" y="243" text-anchor="middle">GymNotes PWA</text>
                 </g>
@@ -277,23 +290,21 @@
             </div>
           </article>
 
-          <!-- Card A: Orbiting Circles (5 cols) -->
-          <article class="magic-card span-5 blur-fade">
-            <div class="card-kicker" data-i18n="about.orbitKicker">ORBITING CIRCLES // TEXNOLOGIYALAR</div>
+          <!-- Card A: Orbiting Circles (4 cols) -->
+          <article class="magic-card span-4 blur-fade">
+            <div class="card-kicker" data-i18n="about.orbitKicker">ORBITING CIRCLES // STEK</div>
             <div class="orbit-stage" aria-label="Orbiting AI and Engineering Stack">
-              <div class="orbit-core">
-                <span>AI</span>
-              </div>
+              <div class="orbit-core"><span>AI</span></div>
               <div class="orbit-ring ring-inner">
                 <div class="orbit-item" style="--angle: 0deg"><span>Gemini</span></div>
                 <div class="orbit-item" style="--angle: 120deg"><span>TS</span></div>
                 <div class="orbit-item" style="--angle: 240deg"><span>Prompt</span></div>
               </div>
               <div class="orbit-ring ring-outer">
-                <div class="orbit-item" style="--angle: 30deg"><span>Firebase</span></div>
-                <div class="orbit-item" style="--angle: 120deg"><span>Android</span></div>
-                <div class="orbit-item" style="--angle: 210deg"><span>Xray</span></div>
-                <div class="orbit-item" style="--angle: 300deg"><span>GitHub</span></div>
+                <div class="orbit-item" style="--angle: 35deg"><span>Firebase</span></div>
+                <div class="orbit-item" style="--angle: 125deg"><span>Android</span></div>
+                <div class="orbit-item" style="--angle: 215deg"><span>Xray</span></div>
+                <div class="orbit-item" style="--angle: 305deg"><span>GitHub</span></div>
               </div>
             </div>
           </article>
@@ -304,31 +315,52 @@
             <div class="animated-list" id="animated-list" aria-live="polite"></div>
           </article>
 
-          <!-- Card C: Number Ticker & Live Tashkent Telemetry (3 cols) -->
-          <article class="magic-card span-3 blur-fade">
-            <div class="card-kicker" data-i18n="about.metricsKicker">NUMBER TICKER</div>
+          <!-- Card C: Number Ticker + Tashkent Telemetry + Activity Heatmap (4 cols) -->
+          <article class="magic-card span-4 blur-fade">
+            <div class="card-kicker" data-i18n="about.metricsKicker">TELEMETRY &amp; CADENCE</div>
             <div class="ticker-stack">
-              <div class="tashkent-clock">
-                <span class="mono-label">TASHKENT // UTC+5</span>
-                <div class="big-clock" id="bento-clock">00:00:00</div>
+              <div class="tashkent-row">
+                <div class="tashkent-clock">
+                  <span class="mono-label">TASHKENT // UTC+5</span>
+                  <div class="big-clock" id="bento-clock">00:00:00</div>
+                </div>
+                <div class="metrics-compact">
+                  <div class="metric-item">
+                    <div class="metric-val"><span class="counter" data-target="4">0</span>+</div>
+                    <div class="metric-lbl" data-i18n="about.m1">Mahsulot</div>
+                  </div>
+                  <div class="metric-item">
+                    <div class="metric-val"><span class="counter" data-target="13">0</span></div>
+                    <div class="metric-lbl" data-i18n="about.m2">AI Modul</div>
+                  </div>
+                </div>
               </div>
-              <div class="metrics-compact">
-                <div class="metric-item">
-                  <div class="metric-val"><span class="counter" data-target="4">0</span>+</div>
-                  <div class="metric-lbl" data-i18n="about.m1">Real Mahsulotlar</div>
-                </div>
-                <div class="metric-item">
-                  <div class="metric-val"><span class="counter" data-target="13">0</span></div>
-                  <div class="metric-lbl" data-i18n="about.m2">AI Modullar</div>
-                </div>
-                <div class="metric-item">
-                  <div class="metric-val"><span class="counter" data-target="3">0</span></div>
-                  <div class="metric-lbl" data-i18n="about.m3">Platformalar</div>
-                </div>
-                <div class="metric-item">
-                  <div class="metric-val"><span class="counter" data-target="100">0</span>%</div>
-                  <div class="metric-lbl" data-i18n="about.m4">Natija</div>
-                </div>
+              <div class="heatmap-box">
+                <span class="mono-label" data-i18n="about.heatmapLbl">SHIPPING CADENCE // 70 DAYS</span>
+                <div class="activity-heatmap" id="activity-heatmap" aria-label="Engineering activity heatmap"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Senior Value Comparison Strip (12 cols) -->
+          <article class="magic-card span-12 blur-fade">
+            <div class="card-kicker" data-i18n="about.cmpKicker">ENGINEERING VELOCITY // FARQ NIMADA?</div>
+            <div class="compare-grid">
+              <div class="cmp-col muted">
+                <div class="cmp-head" data-i18n="about.cmpOldHead">Oddiy yondashuv</div>
+                <ul>
+                  <li data-i18n="about.cmpOld1">Faqat shablon yoki statik sahifa bilan cheklanish</li>
+                  <li data-i18n="about.cmpOld2">AI dan faqat oddiy matn yozishda foydalanish</li>
+                  <li data-i18n="about.cmpOld3">Haftalab cho'ziladigan qo'lda deploy va test</li>
+                </ul>
+              </div>
+              <div class="cmp-col prime">
+                <div class="cmp-head" data-i18n="about.cmpNewHead">Sardor AI-Native Yondashuv</div>
+                <ul>
+                  <li data-i18n="about.cmpNew1">48 soatda Web, Android va Windows uchun real MVP</li>
+                  <li data-i18n="about.cmpNew2">Gemini 2.5, audio/insho baholash va tuzilgan AI quvurlari</li>
+                  <li data-i18n="about.cmpNew3">GitHub Actions CI/CD orqali avtomatik tekshiruv va reliz</li>
+                </ul>
               </div>
             </div>
           </article>
@@ -336,42 +368,45 @@
       </div>
     </section>
 
-    <!-- FLAGSHIP SHIPPED PROJECTS (Magic Cards + Border Beam + Interactive Mockups) -->
+    <!-- INTERACTIVE MINI-APP FLAGSHIP PROJECTS -->
     <section id="projects" class="section">
       <div class="container">
         <div class="section-head blur-fade">
-          <span class="section-tag" data-i18n="projects.tag">02 // MAGIC BENTO PRODUCTS</span>
-          <h2 data-i18n="projects.title">Ishlab chiqarilgan real loyihalar</h2>
+          <span class="section-tag" data-i18n="projects.tag">02 // INTERACTIVE MINI-APP SHOWCASE</span>
+          <h2 class="cipher-target" data-i18n="projects.title">Ishlab chiqarilgan real loyihalar</h2>
           <p class="section-sub" data-i18n="projects.sub">
-            Har bir kartani bosing — arxitektura, AI quvuri va jonli GitHub havolalarini ko'rasiz.
+            Har bir loyihaning ichidagi mini-vidjetni bevosita shu yerda sinab ko'ring yoki kartani bosib to'liq Case Study ni oching.
           </p>
         </div>
 
         <div class="projects-grid">
-          <!-- Project 1: DET Prep Studio -->
-          <article class="project-card magic-card border-beam blur-fade" data-project="det" tabindex="0" role="button">
+          <!-- Project 1: DET Prep Studio (Interactive Gemini Score Simulator) -->
+          <article class="project-card magic-card border-beam blur-fade" data-project="det" data-cursor="CASE STUDY ↗" tabindex="0" role="button">
             <div class="project-mockup mock-det">
               <div class="mock-bar">
                 <span class="mock-pill accent">GEMINI 2.5 FLASH</span>
-                <span class="mock-pill">CEFR C1</span>
+                <div class="mock-bar-right">
+                  <span class="mock-pill" id="det-cefr">CEFR C1</span>
+                  <button type="button" class="mini-btn" id="det-sim-btn" data-i18n="mini.detBtn">⚡ AI Sinov</button>
+                </div>
               </div>
               <div class="det-center">
                 <svg class="score-ring" viewBox="0 0 80 80">
                   <circle cx="40" cy="40" r="34" class="ring-bg" />
-                  <circle cx="40" cy="40" r="34" class="ring-fg" />
-                  <text x="40" y="45" text-anchor="middle" class="ring-val">135</text>
+                  <circle cx="40" cy="40" r="34" class="ring-fg" id="det-ring-fg" />
+                  <text x="40" y="45" text-anchor="middle" class="ring-val" id="det-score-val">135</text>
                 </svg>
                 <div class="det-bars">
-                  <div class="det-bar-row"><span>Literacy</span><div class="bar-track"><div style="width:86%"></div></div></div>
-                  <div class="det-bar-row"><span>Comprehension</span><div class="bar-track"><div style="width:90%"></div></div></div>
-                  <div class="det-bar-row"><span>Production</span><div class="bar-track"><div style="width:82%"></div></div></div>
+                  <div class="det-bar-row"><span>Literacy</span><div class="bar-track"><div id="det-bar-1" style="width:86%"></div></div></div>
+                  <div class="det-bar-row"><span>Comprehension</span><div class="bar-track"><div id="det-bar-2" style="width:90%"></div></div></div>
+                  <div class="det-bar-row"><span>Production</span><div class="bar-track"><div id="det-bar-3" style="width:82%"></div></div></div>
                 </div>
               </div>
             </div>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-cat" data-i18n="proj.det.cat">AI EDTECH SIMULATOR</span>
-                <span class="project-arrow">↗</span>
+                <span class="project-arrow" data-i18n="mini.caseLink">Case Study ↗</span>
               </div>
               <h3>DET Prep Studio</h3>
               <p data-i18n="proj.det.short">
@@ -383,30 +418,33 @@
             </div>
           </article>
 
-          <!-- Project 2: ZedRay PRO -->
-          <article class="project-card magic-card border-beam blur-fade" data-project="zedray" tabindex="0" role="button">
+          <!-- Project 2: ZedRay PRO (Interactive VPN Power Toggle) -->
+          <article class="project-card magic-card border-beam blur-fade" data-project="zedray" data-cursor="CASE STUDY ↗" tabindex="0" role="button">
             <div class="project-mockup mock-zed">
               <div class="mock-bar">
-                <span class="mock-pill accent">● CONNECTED • 24ms</span>
-                <span class="mock-pill amber">.UZ BYPASS ON</span>
+                <span class="mock-pill accent" id="zed-status-pill">● CONNECTED • 24ms</span>
+                <div class="mock-bar-right">
+                  <span class="mock-pill amber">.UZ BYPASS ON</span>
+                  <button type="button" class="mini-btn" id="zed-toggle-btn" data-i18n="mini.zedBtn">⏻ Ulash/Uzish</button>
+                </div>
               </div>
               <div class="zed-center">
-                <div class="zed-shield">
+                <div class="zed-shield connected" id="zed-shield">
                   <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
-                    <path d="M24 4L8 10V22C8 32.5 14.8 41.9 24 45C33.2 41.9 40 32.5 40 22V10L24 4Z" stroke="#00f5a0" stroke-width="2.5" fill="rgba(0,245,160,0.12)"/>
-                    <path d="M17 24L22 29L31 19" stroke="#00f5a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M24 4L8 10V22C8 32.5 14.8 41.9 24 45C33.2 41.9 40 32.5 40 22V10L24 4Z" stroke="currentColor" stroke-width="2.5" fill="rgba(0,245,160,0.12)"/>
+                    <path d="M17 24L22 29L31 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
                 <div class="zed-specs">
                   <div><code>VLESS + REALITY</code></div>
-                  <div class="muted-line">TUN MTU 9000 • WinTun &amp; Android</div>
+                  <div class="muted-line" id="zed-speed-line">↓ 142 Mbps • TUN MTU 9000</div>
                 </div>
               </div>
             </div>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-cat" data-i18n="proj.zed.cat">CROSS-PLATFORM NETWORKING</span>
-                <span class="project-arrow">↗</span>
+                <span class="project-arrow" data-i18n="mini.caseLink">Case Study ↗</span>
               </div>
               <h3>ZedRay PRO</h3>
               <p data-i18n="proj.zed.short">
@@ -418,18 +456,21 @@
             </div>
           </article>
 
-          <!-- Project 3: Easy Chinese -->
-          <article class="project-card magic-card border-beam blur-fade" data-project="chinese" tabindex="0" role="button">
+          <!-- Project 3: Easy Chinese (Interactive Hanzi Flashcard) -->
+          <article class="project-card magic-card border-beam blur-fade" data-project="chinese" data-cursor="CASE STUDY ↗" tabindex="0" role="button">
             <div class="project-mockup mock-cn">
               <div class="mock-bar">
-                <span class="mock-pill accent">HSK 1–5 &amp; HSK 3.0</span>
-                <span class="mock-pill">CLOUD SYNC ✓</span>
+                <span class="mock-pill accent" id="cn-hsk-pill">HSK 1–5 &amp; HSK 3.0</span>
+                <div class="mock-bar-right">
+                  <span class="mock-pill">CLOUD SYNC ✓</span>
+                  <button type="button" class="mini-btn" id="cn-next-btn" data-i18n="mini.cnBtn">↻ Keyingi so'z</button>
+                </div>
               </div>
               <div class="cn-center">
-                <div class="hanzi-box">学</div>
+                <div class="hanzi-box" id="cn-hanzi">学</div>
                 <div class="cn-info">
-                  <div class="cn-pinyin">xué • o'rganmoq</div>
-                  <div class="bar-track"><div style="width:74%"></div></div>
+                  <div class="cn-pinyin" id="cn-pinyin">xué • o'rganmoq</div>
+                  <div class="bar-track"><div id="cn-bar" style="width:74%"></div></div>
                   <div class="muted-line">Hanzi Stroke • Audio • Firebase</div>
                 </div>
               </div>
@@ -437,7 +478,7 @@
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-cat" data-i18n="proj.cn.cat">PWA &amp; GOOGLE PLAY RELEASE</span>
-                <span class="project-arrow">↗</span>
+                <span class="project-arrow" data-i18n="mini.caseLink">Case Study ↗</span>
               </div>
               <h3>Easy Chinese</h3>
               <p data-i18n="proj.cn.short">
@@ -449,29 +490,32 @@
             </div>
           </article>
 
-          <!-- Project 4: GymNotes -->
-          <article class="project-card magic-card border-beam blur-fade" data-project="gym" tabindex="0" role="button">
+          <!-- Project 4: GymNotes (Interactive Rest Timer & Set Logger) -->
+          <article class="project-card magic-card border-beam blur-fade" data-project="gym" data-cursor="CASE STUDY ↗" tabindex="0" role="button">
             <div class="project-mockup mock-gym">
               <div class="mock-bar">
-                <span class="mock-pill amber">NEW PR ★</span>
-                <span class="mock-pill">REST 01:30</span>
+                <span class="mock-pill amber" id="gym-pr-pill">NEW PR ★</span>
+                <div class="mock-bar-right">
+                  <button type="button" class="mini-btn" id="gym-set-btn" data-i18n="mini.gymSet">+1 Set ✓</button>
+                  <button type="button" class="mini-btn" id="gym-timer-btn" data-i18n="mini.gymTimer">▶ Taymer</button>
+                </div>
               </div>
               <div class="gym-center">
                 <div class="gym-lift">
                   <div class="gym-ex">Bench Press</div>
-                  <div class="gym-nums">90 kg × 8 reps</div>
+                  <div class="gym-nums" id="gym-nums">90 kg × 8 reps • 3 sets</div>
                 </div>
                 <svg class="timer-ring" viewBox="0 0 64 64">
                   <circle cx="32" cy="32" r="26" class="ring-bg" />
-                  <circle cx="32" cy="32" r="26" class="ring-amber" />
-                  <text x="32" y="36" text-anchor="middle" class="ring-sm">01:30</text>
+                  <circle cx="32" cy="32" r="26" class="ring-amber" id="gym-ring-fg" />
+                  <text x="32" y="36" text-anchor="middle" class="ring-sm" id="gym-timer-val">01:30</text>
                 </svg>
               </div>
             </div>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-cat" data-i18n="proj.gym.cat">TYPESCRIPT + VITE PWA</span>
-                <span class="project-arrow">↗</span>
+                <span class="project-arrow" data-i18n="mini.caseLink">Case Study ↗</span>
               </div>
               <h3>GymNotes</h3>
               <p data-i18n="proj.gym.short">
@@ -491,26 +535,26 @@
       <div class="container">
         <div class="section-head blur-fade">
           <span class="section-tag" data-i18n="shell.tag">03 // MAGIC TERMINAL &amp; PROMPTS</span>
-          <h2 data-i18n="shell.title">Interaktiv Terminal va Prompt Arxitekturasi</h2>
+          <h2 class="cipher-target" data-i18n="shell.title">Interaktiv AI Shell va Prompt Arxitekturasi</h2>
         </div>
 
         <div class="shell-grid">
-          <!-- Left: Magic Terminal -->
           <div class="terminal-window magic-card border-beam blur-fade">
             <div class="term-chrome">
               <div class="term-dots">
                 <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
               </div>
               <span class="term-title">sardor@ai-os:~</span>
-              <span class="term-badge">MAGIC SHELL</span>
+              <span class="term-badge">AI ASSISTANT CLI</span>
             </div>
 
             <div class="term-chips" id="term-chips">
               <button type="button" data-cmd="whoami">whoami</button>
               <button type="button" data-cmd="projects">projects</button>
               <button type="button" data-cmd="stack">stack</button>
-              <button type="button" data-cmd="prompt">prompt</button>
-              <button type="button" data-cmd="contact">contact</button>
+              <button type="button" data-cmd="ask Nega Sardor?" data-i18n="shell.chipWhy">ask: Nega Sardor?</button>
+              <button type="button" data-cmd="ask ZedRay" data-i18n="shell.chipZed">ask: ZedRay?</button>
+              <button type="button" data-cmd="theme violet">theme: violet</button>
               <button type="button" data-cmd="clear">clear</button>
             </div>
 
@@ -518,11 +562,10 @@
 
             <form class="term-input-row" id="term-form">
               <span class="term-prompt">sardor@ai-os:~$</span>
-              <input type="text" id="term-input" autocomplete="off" spellcheck="false" placeholder="help, projects, stack..." aria-label="Terminal buyrug'i" />
+              <input type="text" id="term-input" autocomplete="off" spellcheck="false" placeholder="help, projects, ask <savol>..." aria-label="Terminal buyrug'i" />
             </form>
           </div>
 
-          <!-- Right: Senior Prompt Architect -->
           <div class="prompt-architect magic-card border-beam blur-fade">
             <div class="pa-head">
               <span class="card-kicker" data-i18n="shell.paKicker">PROMPT ARCHITECT BLUEPRINTS</span>
@@ -546,7 +589,7 @@
       <div class="container">
         <div class="section-head blur-fade">
           <span class="section-tag" data-i18n="process.tag">04 // ARCHITECTURE FLOW</span>
-          <h2 data-i18n="process.title">Men qanday ishlayman?</h2>
+          <h2 class="cipher-target" data-i18n="process.title">Men qanday ishlayman?</h2>
         </div>
 
         <div class="process-grid">
@@ -585,21 +628,21 @@
         <div class="contact-box magic-card border-beam blur-fade">
           <div class="contact-left">
             <span class="section-tag" data-i18n="contact.tag">05 // INITIATE COLLABORATION</span>
-            <h2 class="contact-display" data-i18n="contact.title">Birga navbatdagi kuchli mahsulotni quramizmi?</h2>
+            <h2 class="contact-display cipher-target" data-i18n="contact.title">Birga navbatdagi kuchli mahsulotni quramizmi?</h2>
             <p class="contact-desc" data-i18n="contact.sub">
               AI loyiha, veb-ilova, avtomatlashtirish yoki texnik hamkorlik bo'yicha to'g'ridan-to'g'ri bog'laning.
             </p>
 
             <div class="direct-links">
-              <a href="https://t.me/sardor_s08" target="_blank" rel="noopener noreferrer" class="direct-pill">
+              <a href="https://t.me/sardor_s08" target="_blank" rel="noopener noreferrer" class="direct-pill" data-cursor="OPEN TG ↗">
                 <span class="pill-k">TELEGRAM</span>
                 <span class="pill-v">@sardor_s08 ↗</span>
               </a>
-              <a href="https://github.com/muhammadiyorovsardor01-hue" target="_blank" rel="noopener noreferrer" class="direct-pill">
+              <a href="https://github.com/muhammadiyorovsardor01-hue" target="_blank" rel="noopener noreferrer" class="direct-pill" data-cursor="GITHUB ↗">
                 <span class="pill-k">GITHUB</span>
                 <span class="pill-v">muhammadiyorovsardor01-hue ↗</span>
               </a>
-              <button type="button" class="direct-pill" id="contact-copy-email" data-copy="muhammadiyorovsardor01@gmail.com">
+              <button type="button" class="direct-pill" id="contact-copy-email" data-copy="muhammadiyorovsardor01@gmail.com" data-cursor="COPY">
                 <span class="pill-k">EMAIL</span>
                 <span class="pill-v">muhammadiyorovsardor01@gmail.com</span>
               </button>
@@ -631,7 +674,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> SARDOR MUHAMMADIYOROV — MAGIC UI PORTFOLIO</span>
+      <span>© <span id="year"></span> SARDOR MUHAMMADIYOROV — v4 MAGIC UI EDITION</span>
       <div class="footer-right">
         <a href="https://github.com/muhammadiyorovsardor01-hue" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://t.me/sardor_s08" target="_blank" rel="noopener noreferrer">Telegram</a>

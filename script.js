@@ -2,8 +2,11 @@
   'use strict';
 
   let currentLang = 'uz';
+  let currentTheme = localStorage.getItem('sardor_theme') || 'emerald';
   let activeBlueprint = 'arch';
+  let sfxEnabled = true;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
 
   // --- 1. Complete UZ / EN i18n Dictionary ---
   const I18N = {
@@ -19,19 +22,33 @@
       'about.tag': '01 // MAGIC UI ARCHITECTURE & DNA',
       'about.title': "G'oyadan tayyor mahsulotgacha — jonli ekotizim",
       'about.beamKicker': 'ANIMATED BEAM // AI ORCHESTRATION PIPELINE',
-      'about.beamTitle': "AI vositalardan real ko'p-platformali mahsulotlargacha oqim",
-      'about.beamHint': 'Tugun ustiga olib boring',
-      'about.orbitKicker': 'ORBITING CIRCLES // TEXNOLOGIYALAR',
+      'about.beamTitle': "AI vositalardan real ko'p-platformali mahsulotlargacha jonli oqim",
+      'about.beamHint': 'Mahsulot tugunini bosing →',
+      'about.orbitKicker': 'ORBITING CIRCLES // STEK',
       'about.listKicker': 'ANIMATED LIST // JONLI FAOLLIK',
-      'about.metricsKicker': 'NUMBER TICKER',
-      'about.m1': 'Real Mahsulotlar',
-      'about.m2': 'AI Modullar',
-      'about.m3': 'Platformalar',
-      'about.m4': 'Natija',
-      'projects.tag': '02 // MAGIC BENTO PRODUCTS',
+      'about.metricsKicker': 'TELEMETRY & CADENCE',
+      'about.m1': 'Mahsulot',
+      'about.m2': 'AI Modul',
+      'about.heatmapLbl': 'SHIPPING CADENCE // 70 DAYS',
+      'about.cmpKicker': 'ENGINEERING VELOCITY // FARQ NIMADA?',
+      'about.cmpOldHead': 'Oddiy yondashuv',
+      'about.cmpOld1': 'Faqat shablon yoki statik sahifa bilan cheklanish',
+      'about.cmpOld2': 'AI dan faqat oddiy matn yozishda foydalanish',
+      'about.cmpOld3': "Haftalab cho'ziladigan qo'lda deploy va test",
+      'about.cmpNewHead': 'Sardor AI-Native Yondashuv',
+      'about.cmpNew1': '48 soatda Web, Android va Windows uchun real MVP',
+      'about.cmpNew2': 'Gemini 2.5, audio/insho baholash va tuzilgan AI quvurlari',
+      'about.cmpNew3': 'GitHub Actions CI/CD orqali avtomatik tekshiruv va reliz',
+      'projects.tag': '02 // INTERACTIVE MINI-APP SHOWCASE',
       'projects.title': 'Ishlab chiqarilgan real loyihalar',
       'projects.sub':
-        "Har bir kartani bosing — arxitektura, AI quvuri va jonli GitHub havolalarini ko'rasiz.",
+        "Har bir loyihaning ichidagi mini-vidjetni bevosita shu yerda sinab ko'ring yoki kartani bosib to'liq Case Study ni oching.",
+      'mini.detBtn': '⚡ AI Sinov',
+      'mini.zedBtn': '⏻ Ulash/Uzish',
+      'mini.cnBtn': "↻ Keyingi so'z",
+      'mini.gymSet': '+1 Set ✓',
+      'mini.gymTimer': '▶ Taymer',
+      'mini.caseLink': 'Case Study ↗',
       'proj.det.cat': 'AI EDTECH SIMULATOR',
       'proj.det.short':
         "13 turdagi Duolingo English Test topshiriqlari, adaptiv qiyinlik va Gemini AI orqali real ovoz hamda insho baholash tizimi.",
@@ -45,7 +62,9 @@
       'proj.gym.short':
         "Zalda mashqlar, shaxsiy rekordlar (PR), avtomatik dam olish taymeri va YouTube texnika qo'llanmalarini boshqaruvchi PWA.",
       'shell.tag': '03 // MAGIC TERMINAL & PROMPTS',
-      'shell.title': 'Interaktiv Terminal va Prompt Arxitekturasi',
+      'shell.title': 'Interaktiv AI Shell va Prompt Arxitekturasi',
+      'shell.chipWhy': 'ask: Nega Sardor?',
+      'shell.chipZed': 'ask: ZedRay?',
       'shell.paKicker': 'PROMPT ARCHITECT BLUEPRINTS',
       'shell.tab1': 'Arxitektura',
       'shell.tab2': 'Gemini Eval',
@@ -95,18 +114,32 @@
       'about.title': 'From concept to shipped software — a live ecosystem',
       'about.beamKicker': 'ANIMATED BEAM // AI ORCHESTRATION PIPELINE',
       'about.beamTitle': 'Live pipeline from AI engines to cross-platform shipped products',
-      'about.beamHint': 'Hover any node',
+      'about.beamHint': 'Click any product node →',
       'about.orbitKicker': 'ORBITING CIRCLES // CORE STACK',
       'about.listKicker': 'ANIMATED LIST // LIVE FEED',
-      'about.metricsKicker': 'NUMBER TICKER',
-      'about.m1': 'Shipped Apps',
+      'about.metricsKicker': 'TELEMETRY & CADENCE',
+      'about.m1': 'Shipped',
       'about.m2': 'AI Modules',
-      'about.m3': 'Platforms',
-      'about.m4': 'Execution',
-      'projects.tag': '02 // MAGIC BENTO PRODUCTS',
-      'projects.title': 'Production Projects & Systems',
+      'about.heatmapLbl': 'SHIPPING CADENCE // 70 DAYS',
+      'about.cmpKicker': 'ENGINEERING VELOCITY // THE DIFFERENCE',
+      'about.cmpOldHead': 'Conventional Approach',
+      'about.cmpOld1': 'Stuck on static templates without real systems',
+      'about.cmpOld2': 'Using AI only for basic text chat prompts',
+      'about.cmpOld3': 'Slow manual builds and fragile deployments',
+      'about.cmpNewHead': 'Sardor AI-Native Engineering',
+      'about.cmpNew1': 'Production Web, Android & Windows MVPs in 48 hours',
+      'about.cmpNew2': 'Gemini 2.5 multimodal audio/essay pipelines',
+      'about.cmpNew3': 'Automated CI/CD verification & releases on GitHub',
+      'projects.tag': '02 // INTERACTIVE MINI-APP SHOWCASE',
+      'projects.title': 'Production Projects & Interactive Previews',
       'projects.sub':
-        'Click any product card to inspect its architecture, AI pipeline, and live GitHub repository.',
+        'Play with the live mini-widgets directly inside each card, or click the card to open the full Case Study.',
+      'mini.detBtn': '⚡ Run AI Sim',
+      'mini.zedBtn': '⏻ Toggle VPN',
+      'mini.cnBtn': '↻ Next Hanzi',
+      'mini.gymSet': '+1 Set ✓',
+      'mini.gymTimer': '▶ Timer',
+      'mini.caseLink': 'Case Study ↗',
       'proj.det.cat': 'AI EDTECH SIMULATOR',
       'proj.det.short':
         '13 Duolingo English Test task types with adaptive difficulty and real-time Gemini AI speaking & essay evaluation.',
@@ -120,7 +153,9 @@
       'proj.gym.short':
         'Offline-first gym & PR tracker with automatic rest timers, lifting cues, and embedded YouTube technique guides.',
       'shell.tag': '03 // MAGIC TERMINAL & PROMPTS',
-      'shell.title': 'Live Terminal & Senior Prompt Architecture',
+      'shell.title': 'Interactive AI Shell & Prompt Architecture',
+      'shell.chipWhy': 'ask: Why Sardor?',
+      'shell.chipZed': 'ask: ZedRay?',
       'shell.paKicker': 'PROMPT ARCHITECT BLUEPRINTS',
       'shell.tab1': 'Architecture',
       'shell.tab2': 'Gemini Eval',
@@ -159,7 +194,7 @@
     }
   };
 
-  // --- 2. Real Shipped Projects Case Study Data ---
+  // --- 2. Case Study Data ---
   const PROJECTS = {
     det: {
       cat: { uz: 'AI EDTECH SIMULATOR', en: 'AI EDTECH SIMULATOR' },
@@ -320,7 +355,7 @@
     }
   };
 
-  // --- 3. Senior Prompt Blueprints (UZ / EN) ---
+  // --- 3. Prompt Blueprints ---
   const BLUEPRINTS = {
     uz: {
       arch: `// SYSTEM ROLE: Senior AI Product Architect
@@ -400,7 +435,65 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     }
   };
 
-  // --- Toast & Clipboard ---
+  // --- 4. Web Audio API Tactile SFX Engine ---
+  let audioCtx = null;
+  function playSfx(type = 'click') {
+    if (!sfxEnabled || prefersReducedMotion) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'tick') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.04);
+        gain.gain.setValueAtTime(0.035, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      } else if (type === 'success') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.06);
+        osc.frequency.setValueAtTime(783.99, now + 0.12);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now);
+        osc.stop(now + 0.23);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.06);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+    } catch {
+      // Ignore audio errors on restricted devices
+    }
+  }
+
+  const sfxBtn = document.getElementById('sfx-toggle');
+  const sfxLabel = document.getElementById('sfx-label');
+  function toggleSfx() {
+    sfxEnabled = !sfxEnabled;
+    sfxBtn?.classList.toggle('active', sfxEnabled);
+    if (sfxLabel) sfxLabel.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+    if (sfxEnabled) playSfx('success');
+    showToast(sfxEnabled ? 'Tactile SFX: ON' : 'Tactile SFX: OFF');
+  }
+  sfxBtn?.addEventListener('click', toggleSfx);
+
+  // --- Toast & Confetti ---
   const toastEl = document.getElementById('toast');
   let toastTimer;
   function showToast(msg) {
@@ -411,7 +504,6 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
-  // --- Confetti Micro-Burst ---
   const confettiCanvas = document.getElementById('confetti-canvas');
   const cCtx = confettiCanvas?.getContext('2d');
   let confettiParticles = [];
@@ -427,7 +519,8 @@ Verify every release with SHA-256 checksums and live smoke checks.`
 
   function fireConfetti(x, y) {
     if (prefersReducedMotion || !cCtx || !confettiCanvas) return;
-    const colors = ['#00f5a0', '#38bdf8', '#ffb84d', '#c084fc', '#ffffff'];
+    const accent = getThemeAccent();
+    const colors = [accent, '#38bdf8', '#ffb84d', '#c084fc', '#ffffff'];
     for (let i = 0; i < 28; i++) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 2.5 + Math.random() * 5.5;
@@ -470,6 +563,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
   async function copyText(text, successMsgUz, successMsgEn, event) {
     try {
       await navigator.clipboard.writeText(text);
+      playSfx('success');
       showToast(currentLang === 'uz' ? successMsgUz : successMsgEn);
       if (event) fireConfetti(event.clientX, event.clientY);
     } catch {
@@ -477,13 +571,180 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     }
   }
 
-  // --- 4. Boot Screen ---
-  const bootScreen = document.getElementById('boot-screen');
-  if (bootScreen) {
-    setTimeout(() => bootScreen.classList.add('done'), 680);
+  // --- 5. Atmosphere Theme Switcher ---
+  function getThemeAccent() {
+    if (currentTheme === 'violet') return '#c084fc';
+    if (currentTheme === 'amber') return '#ffb84d';
+    return '#00f5a0';
   }
 
-  // --- 5. Apply i18n ---
+  function getThemeAccentRgb() {
+    if (currentTheme === 'violet') return '192, 132, 252';
+    if (currentTheme === 'amber') return '255, 184, 77';
+    return '0, 245, 160';
+  }
+
+  function setTheme(theme) {
+    if (!['emerald', 'violet', 'amber'].includes(theme)) return;
+    currentTheme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('sardor_theme', theme);
+    document.querySelectorAll('.theme-dot').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.setTheme === theme);
+    });
+    playSfx('tick');
+  }
+
+  setTheme(currentTheme);
+  document.querySelectorAll('.theme-dot').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setTheme(btn.dataset.setTheme);
+      showToast(`Theme: ${btn.dataset.setTheme.toUpperCase()}`);
+    });
+  });
+
+  // --- 6. Text Cipher-Decode Animation ---
+  const CIPHER_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%';
+  function runCipherDecode(el) {
+    if (!el || prefersReducedMotion) return;
+    const finalTxt = el.textContent;
+    if (!finalTxt || el.dataset.cipherRunning === '1') return;
+    el.dataset.cipherRunning = '1';
+    let iter = 0;
+    const timer = setInterval(() => {
+      el.textContent = finalTxt
+        .split('')
+        .map((ch, idx) => {
+          if (ch === ' ' || ch === '—' || ch === '?') return ch;
+          if (idx < iter) return finalTxt[idx];
+          return CIPHER_CHARS[Math.floor(Math.random() * CIPHER_CHARS.length)];
+        })
+        .join('');
+      iter += 1.4;
+      if (iter >= finalTxt.length) {
+        el.textContent = finalTxt;
+        delete el.dataset.cipherRunning;
+        clearInterval(timer);
+      }
+    }, 22);
+  }
+
+  // --- 7. Boot Screen & Hero Cipher ---
+  const bootScreen = document.getElementById('boot-screen');
+  if (bootScreen) {
+    setTimeout(() => {
+      bootScreen.classList.add('done');
+      const heroRole = document.querySelector('.hero-role.cipher-target');
+      if (heroRole) runCipherDecode(heroRole);
+    }, 640);
+  }
+
+  // --- 8. Top Scroll Progress Beam ---
+  const scrollBar = document.getElementById('scroll-progress');
+  function updateScrollProgress() {
+    if (!scrollBar) return;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+    scrollBar.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(2)}%`;
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  // --- 9. Custom Magnetic Fluid Cursor ---
+  const cursorDot = document.getElementById('cursor-dot');
+  const cursorRing = document.getElementById('cursor-ring');
+  const cursorLabel = document.getElementById('cursor-label');
+  if (isFinePointer && !prefersReducedMotion && cursorDot && cursorRing) {
+    let mx = -100;
+    let my = -100;
+    let rx = -100;
+    let ry = -100;
+
+    window.addEventListener('pointermove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      cursorDot.style.opacity = '1';
+      cursorRing.style.opacity = '1';
+      cursorDot.style.left = `${mx}px`;
+      cursorDot.style.top = `${my}px`;
+
+      const target = e.target.closest('[data-cursor]');
+      if (target) {
+        cursorRing.classList.add('has-label');
+        cursorLabel.textContent = target.getAttribute('data-cursor') || '';
+      } else {
+        cursorRing.classList.remove('has-label');
+        cursorLabel.textContent = '';
+      }
+    });
+
+    document.addEventListener('mouseleave', () => {
+      cursorDot.style.opacity = '0';
+      cursorRing.style.opacity = '0';
+    });
+
+    function animateCursor() {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      cursorRing.style.left = `${rx}px`;
+      cursorRing.style.top = `${ry}px`;
+      requestAnimationFrame(animateCursor);
+    }
+    requestAnimationFrame(animateCursor);
+  }
+
+  // --- 10. Subtle Ambient Constellation Background ---
+  const bgCanvas = document.getElementById('bg-constellation');
+  if (bgCanvas && !prefersReducedMotion) {
+    const bCtx = bgCanvas.getContext('2d');
+    let bNodes = [];
+    function resizeBg() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      const count = Math.min(40, Math.floor((bgCanvas.width * bgCanvas.height) / 36000));
+      bNodes = Array.from({ length: count }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25
+      }));
+    }
+    resizeBg();
+    window.addEventListener('resize', resizeBg);
+
+    function drawBg() {
+      bCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      const rgb = getThemeAccentRgb();
+      for (let i = 0; i < bNodes.length; i++) {
+        const a = bNodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > bgCanvas.width) a.vx *= -1;
+        if (a.y < 0 || a.y > bgCanvas.height) a.vy *= -1;
+
+        bCtx.beginPath();
+        bCtx.arc(a.x, a.y, 1.4, 0, Math.PI * 2);
+        bCtx.fillStyle = `rgba(${rgb}, 0.35)`;
+        bCtx.fill();
+
+        for (let j = i + 1; j < bNodes.length; j++) {
+          const b = bNodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 130) {
+            bCtx.beginPath();
+            bCtx.moveTo(a.x, a.y);
+            bCtx.lineTo(b.x, b.y);
+            bCtx.strokeStyle = `rgba(${rgb}, ${(1 - d / 130) * 0.12})`;
+            bCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawBg);
+    }
+    requestAnimationFrame(drawBg);
+  }
+
+  // --- 11. Apply i18n ---
   function applyLang(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
@@ -519,12 +780,13 @@ Verify every release with SHA-256 checksums and live smoke checks.`
 
   function toggleLanguage() {
     applyLang(currentLang === 'uz' ? 'en' : 'uz');
+    playSfx('tick');
     showToast(currentLang === 'uz' ? "Til: O'zbekcha" : 'Language: English');
   }
   document.getElementById('lang-toggle')?.addEventListener('click', toggleLanguage);
   document.getElementById('dock-lang')?.addEventListener('click', toggleLanguage);
 
-  // --- 6. Live Tashkent Time (UTC+5) ---
+  // --- 12. Live Tashkent Time (UTC+5) ---
   function updateClocks() {
     const now = new Date();
     const utc = now.getTime() + now.getTimezoneOffset() * 60000;
@@ -541,7 +803,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
   updateClocks();
   setInterval(updateClocks, 1000);
 
-  // --- 7. Magic UI Meteors Spawner ---
+  // --- 13. Meteors Spawner ---
   const meteorsLayer = document.getElementById('meteors-layer');
   if (meteorsLayer && !prefersReducedMotion) {
     for (let i = 0; i < 14; i++) {
@@ -555,7 +817,20 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     }
   }
 
-  // --- 8. Magic UI Card Spotlight & Subtle 3D Tilt ---
+  // --- 14. Activity Heatmap (70 cells) ---
+  const heatmapEl = document.getElementById('activity-heatmap');
+  if (heatmapEl) {
+    const levels = [0, 1, 2, 3, 4];
+    for (let i = 0; i < 70; i++) {
+      const cell = document.createElement('span');
+      const lv = levels[Math.floor((Math.sin(i * 1.7 + 0.5) * 0.5 + 0.5) * 4.6) % 5];
+      cell.className = `hm-cell ${lv ? 'l' + lv : ''}`;
+      cell.title = `Day ${i + 1}: ${lv * 2 + 1} commits / AI builds`;
+      heatmapEl.appendChild(cell);
+    }
+  }
+
+  // --- 15. Magic Card Spotlight & Tilt ---
   document.querySelectorAll('.magic-card').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -570,13 +845,11 @@ Verify every release with SHA-256 checksums and live smoke checks.`
       }
     });
     card.addEventListener('pointerleave', () => {
-      if (card.classList.contains('project-card')) {
-        card.style.transform = '';
-      }
+      if (card.classList.contains('project-card')) card.style.transform = '';
     });
   });
 
-  // --- 9. Animated Beam Node Highlighting ---
+  // --- 16. Animated Beam Node Highlight & Click-to-Open ---
   const beamCard = document.getElementById('beam-card');
   if (beamCard) {
     beamCard.querySelectorAll('.beam-node').forEach((node) => {
@@ -587,10 +860,17 @@ Verify every release with SHA-256 checksums and live smoke checks.`
       node.addEventListener('pointerleave', () => {
         beamCard.querySelectorAll(`[data-node="${id}"]`).forEach((el) => el.classList.remove('is-active'));
       });
+      const proj = node.getAttribute('data-open-project');
+      if (proj) {
+        node.addEventListener('click', () => {
+          playSfx('click');
+          openProjectModal(proj);
+        });
+      }
     });
   }
 
-  // --- 10. Magic UI Animated List Loop ---
+  // --- 17. Animated List Loop ---
   const animatedListEl = document.getElementById('animated-list');
   const FEED_ITEMS = [
     { tag: 'AI', title: 'DET Prep Studio — Gemini 2.5 Audio Eval', sub: '13 task types • 10–160 score engine', amber: false },
@@ -603,7 +883,6 @@ Verify every release with SHA-256 checksums and live smoke checks.`
   if (animatedListEl) {
     let feedIdx = 0;
     let feedVisible = true;
-
     function pushFeedItem() {
       const item = FEED_ITEMS[feedIdx % FEED_ITEMS.length];
       feedIdx++;
@@ -617,36 +896,24 @@ Verify every release with SHA-256 checksums and live smoke checks.`
         </div>
       `;
       animatedListEl.prepend(row);
-      while (animatedListEl.children.length > 4) {
-        animatedListEl.lastElementChild.remove();
-      }
+      while (animatedListEl.children.length > 4) animatedListEl.lastElementChild.remove();
     }
-
-    // Seed initial 4 items
     for (let i = 0; i < 4; i++) pushFeedItem();
 
-    const listObs = new IntersectionObserver(
-      (entries) => {
-        feedVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { threshold: 0.1 }
-    );
+    const listObs = new IntersectionObserver((e) => (feedVisible = e[0]?.isIntersecting ?? true), { threshold: 0.1 });
     listObs.observe(animatedListEl);
-
-    if (!prefersReducedMotion) {
-      setInterval(() => {
-        if (feedVisible) pushFeedItem();
-      }, 2600);
-    }
+    if (!prefersReducedMotion) setInterval(() => feedVisible && pushFeedItem(), 2600);
   }
 
-  // --- 11. Blur Fade Scroll Reveal, Active Dock & Number Ticker ---
+  // --- 18. Blur Fade Reveal, Cipher Headings, Active Dock & Number Ticker ---
   const blurEls = Array.from(document.querySelectorAll('.blur-fade'));
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
+          const cipher = entry.target.querySelector('.cipher-target');
+          if (cipher && !entry.target.closest('#hero')) runCipherDecode(cipher);
           revealObserver.unobserve(entry.target);
         }
       });
@@ -666,7 +933,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     });
   }
   window.addEventListener('scroll', checkBlurReveals, { passive: true });
-  setTimeout(checkBlurReveals, 120);
+  setTimeout(checkBlurReveals, 140);
 
   const counterObserver = new IntersectionObserver(
     (entries) => {
@@ -678,8 +945,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
         const dur = 950;
         function step(now) {
           const t = Math.min(1, (now - start) / dur);
-          const eased = 1 - Math.pow(1 - t, 3);
-          el.textContent = String(Math.round(target * eased));
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
           if (t < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
@@ -708,7 +974,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
   );
   sections.forEach((sec) => sectionObserver.observe(sec));
 
-  // --- 12. Magic UI Dotted 3D Globe (#globe-canvas) ---
+  // --- 19. Holographic 3D Dotted Globe + Traveling Light Packets ---
   const globeCanvas = document.getElementById('globe-canvas');
   if (globeCanvas) {
     const ctx = globeCanvas.getContext('2d');
@@ -716,20 +982,16 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     const pts = [];
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
-    // Deterministic pseudo-continent density mask on unit sphere
     for (let i = 0; i < DOTS; i++) {
       const y = 1 - (i / (DOTS - 1)) * 2;
       const r = Math.sqrt(1 - y * y);
       const theta = goldenAngle * i;
       const x = Math.cos(theta) * r;
       const z = Math.sin(theta) * r;
-      const cluster =
-        Math.sin(x * 3.4 + z * 2.1) + Math.cos(y * 3.8 - x * 1.9);
-      const isLand = cluster > -0.25;
-      pts.push({ x, y, z, isLand, amber: i % 27 === 0 });
+      const cluster = Math.sin(x * 3.4 + z * 2.1) + Math.cos(y * 3.8 - x * 1.9);
+      pts.push({ x, y, z, isLand: cluster > -0.25, amber: i % 27 === 0 });
     }
 
-    // Tashkent ~ 41.3°N, 69.3°E marker
     const lat = (41.3 * Math.PI) / 180;
     const lon = (69.3 * Math.PI) / 180;
     const tashkentPt = {
@@ -738,19 +1000,19 @@ Verify every release with SHA-256 checksums and live smoke checks.`
       z: Math.cos(lat) * Math.sin(lon)
     };
 
-    // Global connection target points
     const targets = [
-      { lat: 37.7, lon: -122.4 }, // SF
-      { lat: 51.5, lon: -0.1 },   // London
-      { lat: 35.6, lon: 139.7 },  // Tokyo
-      { lat: 25.2, lon: 55.2 }    // Dubai
-    ].map((t) => {
+      { lat: 37.7, lon: -122.4 },
+      { lat: 51.5, lon: -0.1 },
+      { lat: 35.6, lon: 139.7 },
+      { lat: 25.2, lon: 55.2 }
+    ].map((t, idx) => {
       const la = (t.lat * Math.PI) / 180;
       const lo = (t.lon * Math.PI) / 180;
       return {
         x: Math.cos(la) * Math.cos(lo),
         y: -Math.sin(la),
-        z: Math.cos(la) * Math.sin(lo)
+        z: Math.cos(la) * Math.sin(lo),
+        phase: idx * 0.25
       };
     });
 
@@ -778,9 +1040,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
       lastX = e.clientX;
       lastY = e.clientY;
     });
-    window.addEventListener('pointerup', () => {
-      dragging = false;
-    });
+    window.addEventListener('pointerup', () => (dragging = false));
     globeCanvas.addEventListener('pointermove', (e) => {
       if (dragging) {
         velY = (e.clientX - lastX) * 0.004;
@@ -794,24 +1054,14 @@ Verify every release with SHA-256 checksums and live smoke checks.`
       }
     });
 
-    const globeObs = new IntersectionObserver(
-      (entries) => {
-        globeVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { threshold: 0.05 }
-    );
-    globeObs.observe(globeCanvas);
+    new IntersectionObserver((e) => (globeVisible = e[0]?.isIntersecting ?? true), { threshold: 0.05 }).observe(globeCanvas);
 
     function project(p, cx, cy, R, cosY, sinY, cosX, sinX) {
       const x1 = p.x * cosY - p.z * sinY;
       const z1 = p.z * cosY + p.x * sinY;
       const y2 = p.y * cosX - z1 * sinX;
       const z2 = z1 * cosX + p.y * sinX;
-      return {
-        sx: cx + x1 * R,
-        sy: cy + y2 * R,
-        z: z2
-      };
+      return { sx: cx + x1 * R, sy: cy + y2 * R, z: z2 };
     }
 
     function drawGlobe() {
@@ -833,27 +1083,26 @@ Verify every release with SHA-256 checksums and live smoke checks.`
         const sinY = Math.sin(rotY);
         const cosX = Math.cos(rotX);
         const sinX = Math.sin(rotX);
+        const rgb = getThemeAccentRgb();
+        const accentHex = getThemeAccent();
 
         ctx.clearRect(0, 0, w, h);
 
-        // Atmospheric rim glow
         const rim = ctx.createRadialGradient(cx, cy, R * 0.72, cx, cy, R * 1.18);
-        rim.addColorStop(0, 'rgba(0, 245, 160, 0.04)');
-        rim.addColorStop(0.75, 'rgba(56, 189, 248, 0.08)');
+        rim.addColorStop(0, `rgba(${rgb}, 0.04)`);
+        rim.addColorStop(0.75, 'rgba(56, 189, 248, 0.09)');
         rim.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = rim;
         ctx.beginPath();
         ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2);
         ctx.fill();
 
-        // Globe outline ring
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
         ctx.lineWidth = Math.max(1, w / 420);
         ctx.beginPath();
         ctx.arc(cx, cy, R, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Dots
         pts.forEach((pt) => {
           const pr = project(pt, cx, cy, R, cosY, sinY, cosX, sinX);
           if (pr.z < -0.25) return;
@@ -864,27 +1113,38 @@ Verify every release with SHA-256 checksums and live smoke checks.`
           if (pt.amber && pt.isLand) {
             ctx.fillStyle = `rgba(255, 184, 77, ${(depthAlpha * 0.95).toFixed(3)})`;
           } else if (pt.isLand) {
-            ctx.fillStyle = `rgba(0, 245, 160, ${(depthAlpha * 0.85).toFixed(3)})`;
+            ctx.fillStyle = `rgba(${rgb}, ${(depthAlpha * 0.85).toFixed(3)})`;
           } else {
             ctx.fillStyle = `rgba(148, 163, 184, ${(depthAlpha * 0.22).toFixed(3)})`;
           }
           ctx.fill();
         });
 
-        // Tashkent Marker + Global Arcs
         const tProj = project(tashkentPt, cx, cy, R, cosY, sinY, cosX, sinX);
         if (tProj.z > -0.15) {
           targets.forEach((tg) => {
             const gProj = project(tg, cx, cy, R, cosY, sinY, cosX, sinX);
             if (gProj.z < -0.2) return;
             const mx = (tProj.sx + gProj.sx) * 0.5;
-            const my = (tProj.sy + gProj.sy) * 0.5 - R * 0.24;
+            const my = (tProj.sy + gProj.sy) * 0.5 - R * 0.25;
             ctx.beginPath();
             ctx.moveTo(tProj.sx, tProj.sy);
             ctx.quadraticCurveTo(mx, my, gProj.sx, gProj.sy);
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.36)';
             ctx.lineWidth = Math.max(1, w / 380);
             ctx.stroke();
+
+            // Animated traveling light packet along quadratic Bezier
+            if (!prefersReducedMotion) {
+              const t = (pulsePhase * 0.16 + tg.phase) % 1;
+              const inv = 1 - t;
+              const px = inv * inv * tProj.sx + 2 * inv * t * mx + t * t * gProj.sx;
+              const py = inv * inv * tProj.sy + 2 * inv * t * my + t * t * gProj.sy;
+              ctx.beginPath();
+              ctx.arc(px, py, Math.max(2.2, w / 165), 0, Math.PI * 2);
+              ctx.fillStyle = '#ffffff';
+              ctx.fill();
+            }
 
             ctx.beginPath();
             ctx.arc(gProj.sx, gProj.sy, Math.max(2, w / 160), 0, Math.PI * 2);
@@ -892,16 +1152,16 @@ Verify every release with SHA-256 checksums and live smoke checks.`
             ctx.fill();
           });
 
-          const pulseR = (Math.sin(pulsePhase) * 0.5 + 0.5) * (w / 42) + (w / 110);
+          const pulseR = (Math.sin(pulsePhase) * 0.5 + 0.5) * (w / 42) + w / 110;
           ctx.beginPath();
           ctx.arc(tProj.sx, tProj.sy, pulseR, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(0, 245, 160, 0.55)';
+          ctx.strokeStyle = `rgba(${rgb}, 0.55)`;
           ctx.lineWidth = Math.max(1.2, w / 350);
           ctx.stroke();
 
           ctx.beginPath();
           ctx.arc(tProj.sx, tProj.sy, Math.max(3.5, w / 110), 0, Math.PI * 2);
-          ctx.fillStyle = '#00f5a0';
+          ctx.fillStyle = accentHex;
           ctx.fill();
         }
       }
@@ -910,7 +1170,120 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     requestAnimationFrame(drawGlobe);
   }
 
-  // --- 13. Magic UI Floating macOS Dock Magnification ---
+  // --- 20. Interactive Mini-Apps Inside Project Cards ---
+  // 1) DET Prep Score Simulator
+  const DET_STATES = [
+    { score: 135, cefr: 'CEFR C1', bars: [86, 90, 82], offset: 34 },
+    { score: 145, cefr: 'CEFR C2', bars: [92, 95, 88], offset: 20 },
+    { score: 155, cefr: 'CEFR C2+', bars: [96, 98, 94], offset: 8 },
+    { score: 125, cefr: 'CEFR B2+', bars: [78, 84, 76], offset: 48 }
+  ];
+  let detIdx = 0;
+  document.getElementById('det-sim-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSfx('tick');
+    detIdx = (detIdx + 1) % DET_STATES.length;
+    const st = DET_STATES[detIdx];
+    document.getElementById('det-score-val').textContent = String(st.score);
+    document.getElementById('det-cefr').textContent = st.cefr;
+    document.getElementById('det-ring-fg').style.strokeDashoffset = String(st.offset);
+    document.getElementById('det-bar-1').style.width = `${st.bars[0]}%`;
+    document.getElementById('det-bar-2').style.width = `${st.bars[1]}%`;
+    document.getElementById('det-bar-3').style.width = `${st.bars[2]}%`;
+  });
+
+  // 2) ZedRay PRO VPN Toggle
+  let vpnOn = true;
+  document.getElementById('zed-toggle-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    vpnOn = !vpnOn;
+    playSfx(vpnOn ? 'success' : 'click');
+    const pill = document.getElementById('zed-status-pill');
+    const shield = document.getElementById('zed-shield');
+    const speed = document.getElementById('zed-speed-line');
+    if (vpnOn) {
+      const ms = 19 + Math.floor(Math.random() * 12);
+      const mbps = 128 + Math.floor(Math.random() * 45);
+      pill.textContent = `● CONNECTED • ${ms}ms`;
+      pill.className = 'mock-pill accent';
+      shield.classList.add('connected');
+      speed.textContent = `↓ ${mbps} Mbps • TUN MTU 9000`;
+    } else {
+      pill.textContent = '○ DISCONNECTED';
+      pill.className = 'mock-pill offline';
+      shield.classList.remove('connected');
+      speed.textContent = 'Standby • .uz Bypass Ready';
+    }
+  });
+
+  // 3) Easy Chinese Interactive Flashcard
+  const HANZI_CARDS = [
+    { char: '学', pinyin: "xué • o'rganmoq", hsk: 'HSK 1–5 & HSK 3.0', pct: 74 },
+    { char: '智', pinyin: 'zhì • aql / sun’iy idrok', hsk: 'HSK 4 • AI VOCAB', pct: 88 },
+    { char: '创', pinyin: 'chuàng • yaratmoq', hsk: 'HSK 5 • BUILD', pct: 92 },
+    { char: '龙', pinyin: 'lóng • ajdarho', hsk: 'HSK 3 • CULTURE', pct: 81 }
+  ];
+  let cnIdx = 0;
+  document.getElementById('cn-next-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSfx('tick');
+    cnIdx = (cnIdx + 1) % HANZI_CARDS.length;
+    const card = HANZI_CARDS[cnIdx];
+    const box = document.getElementById('cn-hanzi');
+    box.classList.add('flip');
+    setTimeout(() => {
+      box.textContent = card.char;
+      document.getElementById('cn-pinyin').textContent = card.pinyin;
+      document.getElementById('cn-hsk-pill').textContent = card.hsk;
+      document.getElementById('cn-bar').style.width = `${card.pct}%`;
+      box.classList.remove('flip');
+    }, 130);
+  });
+
+  // 4) GymNotes Live Rest Timer & Set Logger
+  let gymSets = 3;
+  let gymSeconds = 90;
+  let gymInterval = null;
+  document.getElementById('gym-set-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSfx('success');
+    gymSets++;
+    document.getElementById('gym-nums').textContent = `90 kg × 8 reps • ${gymSets} sets`;
+    document.getElementById('gym-pr-pill').textContent = `SET #${gymSets} LOGGED ✓`;
+  });
+
+  document.getElementById('gym-timer-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playSfx('tick');
+    const btn = e.currentTarget;
+    const valEl = document.getElementById('gym-timer-val');
+    const ringEl = document.getElementById('gym-ring-fg');
+    if (gymInterval) {
+      clearInterval(gymInterval);
+      gymInterval = null;
+      gymSeconds = 90;
+      valEl.textContent = '01:30';
+      ringEl.style.strokeDashoffset = '0';
+      btn.textContent = currentLang === 'uz' ? '▶ Taymer' : '▶ Timer';
+      return;
+    }
+    btn.textContent = currentLang === 'uz' ? '↺ Qayta' : '↺ Reset';
+    gymInterval = setInterval(() => {
+      gymSeconds = Math.max(0, gymSeconds - 1);
+      const m = String(Math.floor(gymSeconds / 60)).padStart(2, '0');
+      const s = String(gymSeconds % 60).padStart(2, '0');
+      valEl.textContent = `${m}:${s}`;
+      ringEl.style.strokeDashoffset = String(163.36 * (1 - gymSeconds / 90));
+      if (gymSeconds === 0) {
+        clearInterval(gymInterval);
+        gymInterval = null;
+        playSfx('success');
+        btn.textContent = currentLang === 'uz' ? '▶ Taymer' : '▶ Timer';
+      }
+    }, 1000);
+  });
+
+  // --- 21. Floating macOS Dock Magnification ---
   const dock = document.getElementById('magic-dock');
   if (dock && !prefersReducedMotion) {
     const dockItems = Array.from(dock.querySelectorAll('.dock-item'));
@@ -924,14 +1297,10 @@ Verify every release with SHA-256 checksums and live smoke checks.`
         item.style.transform = `translateY(${-(scale - 1) * 14}px) scale(${scale.toFixed(3)})`;
       });
     });
-    dock.addEventListener('pointerleave', () => {
-      dockItems.forEach((item) => {
-        item.style.transform = '';
-      });
-    });
+    dock.addEventListener('pointerleave', () => dockItems.forEach((item) => (item.style.transform = '')));
   }
 
-  // --- 14. Case Study Modal ---
+  // --- 22. Case Study Modal ---
   const caseModal = document.getElementById('case-modal');
   const caseClose = document.getElementById('case-close');
 
@@ -939,6 +1308,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     const p = PROJECTS[id];
     if (!p || !caseModal) return;
 
+    playSfx('click');
     document.getElementById('case-cat').textContent = p.cat[currentLang];
     document.getElementById('case-title').textContent = p.title;
     document.getElementById('case-summary').textContent = p.summary[currentLang];
@@ -973,27 +1343,47 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     });
   });
 
-  caseClose?.addEventListener('click', () => {
-    caseModal.hidden = true;
-  });
+  caseClose?.addEventListener('click', () => (caseModal.hidden = true));
   caseModal?.addEventListener('click', (e) => {
     if (e.target === caseModal) caseModal.hidden = true;
   });
 
-  // --- 15. Interactive AI Shell & Prompt Architect ---
+  // --- 23. Upgraded AI Shell & Prompt Architect ---
   const termOutput = document.getElementById('term-output');
   const termForm = document.getElementById('term-form');
   const termInput = document.getElementById('term-input');
 
+  function answerSmartQuery(q) {
+    const text = q.toLowerCase();
+    if (text.includes('zed') || text.includes('vpn')) {
+      return currentLang === 'uz'
+        ? 'ZedRay PRO — Windows (Sing-box/Xray + WinTun) va Android (VpnService + NDK) uchun tizimli VLESS/REALITY VPN ilovasi. Mahalliy (.uz) saytlar uchun Smart Bypass bilan ishlaydi.'
+        : 'ZedRay PRO is a cross-platform VLESS/REALITY VPN client for Windows (Sing-box/Xray + WinTun) and Android (VpnService + NDK) with smart .uz bypass.';
+    }
+    if (text.includes('det') || text.includes('gemini') || text.includes('duolingo')) {
+      return currentLang === 'uz'
+        ? 'DET Prep Studio — Google Gemini 2.5 Flash asosidagi 13 ta imtihon moduliga ega adaptiv simulyator. Ovoz va inshoni CEFR mezonida real vaqtda baholaydi.'
+        : 'DET Prep Studio uses Google Gemini 2.5 Flash to simulate all 13 DET modules and grade live speaking audio & essays.';
+    }
+    if (text.includes('sardor') || text.includes('nega') || text.includes('why') || text.includes('tajriba')) {
+      return currentLang === 'uz'
+        ? "Sardor AI dan shunchaki matn yozish uchun emas, balki Web PWA, Android APK va Windows dasturlarini tezkor arxitektura va CI/CD bilan ishlab chiqarishda foydalanadi."
+        : 'Sardor leverages AI as an engineering multiplier to ship production Web PWAs, signed Android APKs, and Windows apps with automated CI/CD.';
+    }
+    return currentLang === 'uz'
+      ? `Savolingiz ("${q}") bo'yicha: Sardor Gemini 2.5, Prompt Engineering, TypeScript, Firebase va kross-platforma tizimlar bilan ishlaydi. Batafsil aloqa: @sardor_s08`
+      : `Regarding "${q}": Sardor builds with Gemini 2.5, Prompt Engineering, TypeScript, Firebase, and cross-platform runtimes. Reach out via @sardor_s08.`;
+  }
+
   const TERM_COMMANDS = {
     help: () =>
       currentLang === 'uz'
-        ? "Mavjud buyruqlar: whoami, projects, stack, prompt, contact, clear"
-        : 'Available commands: whoami, projects, stack, prompt, contact, clear',
+        ? "Buyruqlar: whoami, projects, stack, ask <savol>, theme emerald|violet|amber, prompt, contact, clear"
+        : 'Commands: whoami, projects, stack, ask <question>, theme emerald|violet|amber, prompt, contact, clear',
     whoami: () =>
       currentLang === 'uz'
-        ? "Sardor Muhammadiyorov — AI Systems & Product Engineer (Toshkent, UTC+5).\nFokus: Gemini API, Prompt Architecture, Web PWA, Android & Windows mahsulotlari."
-        : 'Sardor Muhammadiyorov — AI Systems & Product Engineer (Tashkent, UTC+5).\nFocus: Gemini API, Prompt Architecture, Web PWAs, Android & Windows apps.',
+        ? "Sardor Muhammadiyorov — AI Systems & Product Engineer (Toshkent, UTC+5).\n4+ real mahsulot muallifi: Web, Android va Windows."
+        : 'Sardor Muhammadiyorov — AI Systems & Product Engineer (Tashkent, UTC+5).\nBuilder of 4+ shipped apps across Web, Android, and Windows.',
     projects: () =>
       [
         '1. DET Prep Studio  — Gemini 2.5 adaptive exam simulator (13 task types)',
@@ -1002,7 +1392,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
         '4. GymNotes         — TypeScript + Vite offline gym & PR tracker'
       ].join('\n'),
     stack: () =>
-      'AI: Gemini 2.5 Flash/Lite, Claude, ChatGPT, Prompt Engineering\nDev: TypeScript, JS, HTML/CSS, Vite, C#, Android NDK, Firebase, GitHub Actions',
+      'AI: Gemini 2.5 Flash/Lite, Claude, ChatGPT, Prompt Architecture\nDev: TypeScript, JS, HTML/CSS, Vite, C#, Android NDK, Firebase, GitHub Actions',
     prompt: () =>
       currentLang === 'uz'
         ? "O'ng paneldagi 'Prompt Architect' shablonlarini ko'ring — har biri real production oqimlari uchun yozilgan."
@@ -1022,19 +1412,35 @@ Verify every release with SHA-256 checksums and live smoke checks.`
   }
 
   function runTerminalCmd(raw) {
-    const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-    if (cmd === 'clear') {
+    const trimmed = raw.trim();
+    const lower = trimmed.toLowerCase();
+    if (!trimmed) return;
+    if (lower === 'clear') {
       termOutput.innerHTML = '';
       return;
     }
-    appendTermLine(`sardor@ai-os:~$ ${cmd}`, 'cmd');
-    const handler = TERM_COMMANDS[cmd];
-    const response = handler
-      ? handler()
-      : currentLang === 'uz'
-        ? `Noma'lum buyruq: '${cmd}'. 'help' deb yozib ko'ring.`
-        : `Unknown command: '${cmd}'. Try 'help'.`;
+    playSfx('tick');
+    appendTermLine(`sardor@ai-os:~$ ${trimmed}`, 'cmd');
+
+    let response = '';
+    if (lower.startsWith('ask ')) {
+      response = answerSmartQuery(trimmed.slice(4));
+    } else if (lower.startsWith('theme ')) {
+      const th = lower.slice(6).trim();
+      if (['emerald', 'violet', 'amber'].includes(th)) {
+        setTheme(th);
+        response = `Atmosphere theme switched to "${th.toUpperCase()}".`;
+      } else {
+        response = 'Available themes: emerald, violet, amber';
+      }
+    } else if (TERM_COMMANDS[lower]) {
+      response = TERM_COMMANDS[lower]();
+    } else {
+      response =
+        currentLang === 'uz'
+          ? `Noma'lum buyruq: '${trimmed}'. 'help' yoki 'ask <savol>' deb yozing.`
+          : `Unknown command: '${trimmed}'. Try 'help' or 'ask <question>'.`;
+    }
 
     const el = appendTermLine('', 'resp');
     if (!el) return;
@@ -1047,7 +1453,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     }, 12);
   }
 
-  appendTermLine('MAGIC_UI AI_OS v3.0 ready. Type "help" or click a chip above.', 'resp');
+  appendTermLine('SARDOR AI_OS v4.0 ready. Type "help" or "ask Nega Sardor?".', 'resp');
 
   document.getElementById('term-chips')?.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-cmd]');
@@ -1060,7 +1466,6 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     termInput.value = '';
   });
 
-  // Prompt Architect
   const paCode = document.getElementById('pa-code');
   const paTabs = document.getElementById('pa-tabs');
   if (paCode) paCode.textContent = BLUEPRINTS[currentLang].arch;
@@ -1068,6 +1473,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
   paTabs?.addEventListener('click', (e) => {
     const tab = e.target.closest('.pa-tab');
     if (!tab) return;
+    playSfx('tick');
     paTabs.querySelectorAll('.pa-tab').forEach((t) => t.classList.remove('active'));
     tab.classList.add('active');
     activeBlueprint = tab.dataset.bp;
@@ -1075,19 +1481,13 @@ Verify every release with SHA-256 checksums and live smoke checks.`
   });
 
   document.getElementById('copy-blueprint')?.addEventListener('click', (e) => {
-    copyText(
-      BLUEPRINTS[currentLang][activeBlueprint],
-      'Prompt shabloni nusxalandi ✓',
-      'Blueprint copied ✓',
-      e
-    );
+    copyText(BLUEPRINTS[currentLang][activeBlueprint], 'Prompt shabloni nusxalandi ✓', 'Blueprint copied ✓', e);
   });
 
-  // --- 16. Email Copy & Quick Composer ---
+  // --- 24. Email Copy & Quick Composer ---
   ['hero-copy-email', 'contact-copy-email'].forEach((id) => {
     document.getElementById(id)?.addEventListener('click', (e) => {
-      const email = e.currentTarget.dataset.copy;
-      copyText(email, 'Email nusxalandi ✓', 'Email copied ✓', e);
+      copyText(e.currentTarget.dataset.copy, 'Email nusxalandi ✓', 'Email copied ✓', e);
     });
   });
 
@@ -1101,6 +1501,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     e.preventDefault();
     const msg = buildInquiryMessage();
     const url = `https://t.me/sardor_s08?text=${encodeURIComponent(msg)}`;
+    playSfx('success');
     fireConfetti(window.innerWidth / 2, window.innerHeight * 0.7);
     window.open(url, '_blank', 'noopener,noreferrer');
     showToast(currentLang === 'uz' ? 'Telegram ochildi ↗' : 'Opened in Telegram ↗');
@@ -1115,7 +1516,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     copyText(buildInquiryMessage(), 'Xabar matni nusxalandi ✓', 'Message copied ✓', e);
   });
 
-  // --- 17. Command Palette (⌘K / Ctrl+K) ---
+  // --- 25. Command Palette (⌘K / Ctrl+K) ---
   const cmdPalette = document.getElementById('cmd-palette');
   const cmdSearch = document.getElementById('cmd-search');
   const cmdList = document.getElementById('cmd-list');
@@ -1127,19 +1528,22 @@ Verify every release with SHA-256 checksums and live smoke checks.`
       { title: 'ZedRay PRO (Case Study)', type: 'PROJECT', run: () => openProjectModal('zedray') },
       { title: 'Easy Chinese (Case Study)', type: 'PROJECT', run: () => openProjectModal('chinese') },
       { title: 'GymNotes (Case Study)', type: 'PROJECT', run: () => openProjectModal('gym') },
-      { title: 'Magic UI Architecture (#about)', type: 'SECTION', run: () => (location.hash = '#about') },
-      { title: 'Interactive AI Shell (#terminal)', type: 'SECTION', run: () => (location.hash = '#terminal') },
-      { title: 'Contact Sardor (#contact)', type: 'SECTION', run: () => (location.hash = '#contact') },
+      { title: 'Theme → Emerald Matrix', type: 'THEME', run: () => setTheme('emerald') },
+      { title: 'Theme → Cyber Violet', type: 'THEME', run: () => setTheme('violet') },
+      { title: 'Theme → Solar Amber', type: 'THEME', run: () => setTheme('amber') },
+      { title: 'Toggle Tactile UI SFX', type: 'AUDIO', run: toggleSfx },
       {
         title: currentLang === 'uz' ? 'Switch Language → English' : "Tilni almashtirish → O'zbekcha",
         type: 'ACTION',
         run: toggleLanguage
       },
+      { title: 'Magic UI Architecture (#about)', type: 'SECTION', run: () => (location.hash = '#about') },
+      { title: 'Interactive AI Shell (#terminal)', type: 'SECTION', run: () => (location.hash = '#terminal') },
+      { title: 'Contact Sardor (#contact)', type: 'SECTION', run: () => (location.hash = '#contact') },
       {
         title: 'Copy Email (muhammadiyorovsardor01@gmail.com)',
         type: 'ACTION',
-        run: () =>
-          copyText('muhammadiyorovsardor01@gmail.com', 'Email nusxalandi ✓', 'Email copied ✓')
+        run: () => copyText('muhammadiyorovsardor01@gmail.com', 'Email nusxalandi ✓', 'Email copied ✓')
       },
       {
         title: 'Open GitHub (@muhammadiyorovsardor01-hue)',
@@ -1175,6 +1579,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
 
   function openCmdPalette() {
     if (!cmdPalette) return;
+    playSfx('tick');
     cmdPalette.hidden = false;
     cmdSearch.value = '';
     renderCmdList('');
@@ -1192,7 +1597,6 @@ Verify every release with SHA-256 checksums and live smoke checks.`
   });
 
   cmdSearch?.addEventListener('input', (e) => renderCmdList(e.target.value));
-
   cmdList?.addEventListener('click', (e) => {
     const btn = e.target.closest('.cmd-item');
     if (!btn) return;
@@ -1208,13 +1612,11 @@ Verify every release with SHA-256 checksums and live smoke checks.`
       else closeCmdPalette();
       return;
     }
-
     if (e.key === 'Escape') {
       if (cmdPalette && !cmdPalette.hidden) closeCmdPalette();
       if (caseModal && !caseModal.hidden) caseModal.hidden = true;
       return;
     }
-
     if (cmdPalette && !cmdPalette.hidden && filteredCmds.length > 0) {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
@@ -1231,13 +1633,11 @@ Verify every release with SHA-256 checksums and live smoke checks.`
       } else {
         return;
       }
-      cmdList.querySelectorAll('.cmd-item').forEach((el, idx) => {
-        el.classList.toggle('selected', idx === cmdIndex);
-      });
+      cmdList.querySelectorAll('.cmd-item').forEach((el, idx) => el.classList.toggle('selected', idx === cmdIndex));
     }
   });
 
-  // --- 18. Footer Year ---
+  // --- 26. Footer Year ---
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
