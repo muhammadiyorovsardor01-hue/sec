@@ -2,7 +2,7 @@
 
 Personal portfolio website showcasing real shipped Web, Android, and Windows products powered by AI orchestration.
 
-**Live URL:** [https://muhammadiyorovsardor01-hue.github.io/](https://muhammadiyorovsardor01-hue.github.io/)
+**Live URL:** [https://muhammadiyorovsardor01-hue.github.io/sec/](https://muhammadiyorovsardor01-hue.github.io/sec/)
 
 ## Featured Shipped Projects
 - **DET Prep Studio** — Gemini 2.5 Flash adaptive Duolingo English Test simulator (13 task types)
