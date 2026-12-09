@@ -13,8 +13,10 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2300f5a0' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%2300f5a0'%3ES.%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="styles.min.css" />
 </head>
 <body>
   <!-- Scroll Progress Beam -->
@@ -24,14 +26,6 @@
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
     <span class="cursor-label" id="cursor-label"></span>
-  </div>
-
-  <!-- Subtle Boot Reveal -->
-  <div class="boot-screen" id="boot-screen" aria-hidden="true">
-    <div class="boot-inner">
-      <span class="boot-code">SARDOR.AI // v4.0_MASTERPIECE</span>
-      <div class="boot-bar"><span class="boot-fill"></span></div>
-    </div>
   </div>
 
   <!-- Ambient Glows, Constellation, Film Grain & Confetti -->
@@ -86,22 +80,22 @@
 
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="shiny-badge blur-fade">
+          <div class="shiny-badge">
             <span class="beacon"></span>
             <span class="shiny-text" data-i18n="hero.badge">✨ AI Tizimlar &amp; Mahsulot Muhandisi — Hamkorlik uchun ochiq →</span>
           </div>
 
-          <h1 class="hero-title blur-fade" style="--delay: 80ms">
+          <h1 class="hero-title">
             <span class="hero-name">SARDOR</span>
             <span class="hero-role aurora-text cipher-target" data-i18n="hero.headline">AI TIZIMLAR VA MAHSULOT MUHANDISI</span>
           </h1>
 
-          <p class="hero-sub blur-fade" style="--delay: 150ms" data-i18n="hero.sub">
+          <p class="hero-sub" data-i18n="hero.sub">
             Men shunchaki prompt yozmayman — sun'iy intellekt orkestratsiyasi, toza arxitektura va
             zamonaviy texnologiyalar orqali Web, Android hamda Windows uchun real ishlaydigan mahsulotlar yarataman.
           </p>
 
-          <div class="hero-actions blur-fade" style="--delay: 220ms">
+          <div class="hero-actions">
             <a href="#projects" class="btn-shimmer" data-cursor="EXPLORE ↓">
               <span class="shimmer-bg" aria-hidden="true"></span>
               <span class="shimmer-content" data-i18n="hero.ctaProjects">Loyihalarni ko'rish</span>
@@ -111,7 +105,7 @@
             </a>
           </div>
 
-          <div class="hero-meta blur-fade" style="--delay: 280ms">
+          <div class="hero-meta">
             <button type="button" class="email-copy-pill" id="hero-copy-email" data-copy="muhammadiyorovsardor01@gmail.com" data-cursor="COPY">
               <span class="mono-tag">EMAIL</span>
               <span>muhammadiyorovsardor01@gmail.com</span>
@@ -120,7 +114,7 @@
           </div>
         </div>
 
-        <div class="hero-visual blur-fade" style="--delay: 160ms">
+        <div class="hero-visual">
           <div class="globe-stage border-beam" data-cursor="DRAG 3D">
             <canvas id="globe-canvas" aria-label="Interactive 3D Holographic Dotted Globe"></canvas>
             <div class="telemetry-badge tb-1">
@@ -381,7 +375,7 @@
 
         <div class="projects-grid">
           <!-- Project 1: DET Prep Studio (Interactive Gemini Score Simulator) -->
-          <article class="project-card magic-card border-beam blur-fade" data-project="det" data-cursor="CASE STUDY ↗" tabindex="0" role="button">
+          <article class="project-card magic-card border-beam blur-fade" data-project="det" data-cursor="CASE STUDY ↗">
             <div class="project-mockup mock-det">
               <div class="mock-bar">
                 <span class="mock-pill accent">GEMINI 2.5 FLASH</span>
@@ -406,7 +400,7 @@
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-cat" data-i18n="proj.det.cat">AI EDTECH SIMULATOR</span>
-                <span class="project-arrow" data-i18n="mini.caseLink">Case Study ↗</span>
+                <button type="button" class="case-trigger-btn" data-open-case="det" data-i18n="mini.caseLink">Case Study ↗</button>
               </div>
               <h3>DET Prep Studio</h3>
               <p data-i18n="proj.det.short">
@@ -419,7 +413,7 @@
           </article>
 
           <!-- Project 2: ZedRay PRO (Interactive VPN Power Toggle) -->
-          <article class="project-card magic-card border-beam blur-fade" data-project="zedray" data-cursor="CASE STUDY ↗" tabindex="0" role="button">
+          <article class="project-card magic-card border-beam blur-fade" data-project="zedray" data-cursor="CASE STUDY ↗">
             <div class="project-mockup mock-zed">
               <div class="mock-bar">
                 <span class="mock-pill accent" id="zed-status-pill">● CONNECTED • 24ms</span>
@@ -444,7 +438,7 @@
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-cat" data-i18n="proj.zed.cat">CROSS-PLATFORM NETWORKING</span>
-                <span class="project-arrow" data-i18n="mini.caseLink">Case Study ↗</span>
+                <button type="button" class="case-trigger-btn" data-open-case="zedray" data-i18n="mini.caseLink">Case Study ↗</button>
               </div>
               <h3>ZedRay PRO</h3>
               <p data-i18n="proj.zed.short">
@@ -457,7 +451,7 @@
           </article>
 
           <!-- Project 3: Easy Chinese (Interactive Hanzi Flashcard) -->
-          <article class="project-card magic-card border-beam blur-fade" data-project="chinese" data-cursor="CASE STUDY ↗" tabindex="0" role="button">
+          <article class="project-card magic-card border-beam blur-fade" data-project="chinese" data-cursor="CASE STUDY ↗">
             <div class="project-mockup mock-cn">
               <div class="mock-bar">
                 <span class="mock-pill accent" id="cn-hsk-pill">HSK 1–5 &amp; HSK 3.0</span>
@@ -478,7 +472,7 @@
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-cat" data-i18n="proj.cn.cat">PWA &amp; GOOGLE PLAY RELEASE</span>
-                <span class="project-arrow" data-i18n="mini.caseLink">Case Study ↗</span>
+                <button type="button" class="case-trigger-btn" data-open-case="chinese" data-i18n="mini.caseLink">Case Study ↗</button>
               </div>
               <h3>Easy Chinese</h3>
               <p data-i18n="proj.cn.short">
@@ -491,7 +485,7 @@
           </article>
 
           <!-- Project 4: GymNotes (Interactive Rest Timer & Set Logger) -->
-          <article class="project-card magic-card border-beam blur-fade" data-project="gym" data-cursor="CASE STUDY ↗" tabindex="0" role="button">
+          <article class="project-card magic-card border-beam blur-fade" data-project="gym" data-cursor="CASE STUDY ↗">
             <div class="project-mockup mock-gym">
               <div class="mock-bar">
                 <span class="mock-pill amber" id="gym-pr-pill">NEW PR ★</span>
@@ -515,7 +509,7 @@
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-cat" data-i18n="proj.gym.cat">TYPESCRIPT + VITE PWA</span>
-                <span class="project-arrow" data-i18n="mini.caseLink">Case Study ↗</span>
+                <button type="button" class="case-trigger-btn" data-open-case="gym" data-i18n="mini.caseLink">Case Study ↗</button>
               </div>
               <h3>GymNotes</h3>
               <p data-i18n="proj.gym.short">
@@ -770,6 +764,6 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <script src="script.min.js" defer></script>
 </body>
 </html>

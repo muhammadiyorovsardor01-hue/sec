@@ -629,28 +629,22 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     }, 22);
   }
 
-  // --- 7. Boot Screen & Hero Cipher ---
-  const bootScreen = document.getElementById('boot-screen');
-  if (bootScreen) {
-    setTimeout(() => {
-      bootScreen.classList.add('done');
-      const heroRole = document.querySelector('.hero-role.cipher-target');
-      if (heroRole) runCipherDecode(heroRole);
-    }, 640);
-  }
+  // --- 7. Hero Cipher on Initial Paint ---
+  const heroRole = document.querySelector('.hero-role.cipher-target');
+  if (heroRole) requestAnimationFrame(() => runCipherDecode(heroRole));
 
-  // --- 8. Top Scroll Progress Beam ---
+  // --- 8. Top Scroll Progress Beam (GPU scaleX) ---
   const scrollBar = document.getElementById('scroll-progress');
   function updateScrollProgress() {
     if (!scrollBar) return;
     const docH = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
-    scrollBar.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(2)}%`;
+    const ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+    scrollBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
   updateScrollProgress();
 
-  // --- 9. Custom Magnetic Fluid Cursor ---
+  // --- 9. Custom Magnetic Fluid Cursor (GPU translate3d) ---
   const cursorDot = document.getElementById('cursor-dot');
   const cursorRing = document.getElementById('cursor-ring');
   const cursorLabel = document.getElementById('cursor-label');
@@ -665,8 +659,7 @@ Verify every release with SHA-256 checksums and live smoke checks.`
       my = e.clientY;
       cursorDot.style.opacity = '1';
       cursorRing.style.opacity = '1';
-      cursorDot.style.left = `${mx}px`;
-      cursorDot.style.top = `${my}px`;
+      cursorDot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
 
       const target = e.target.closest('[data-cursor]');
       if (target) {
@@ -686,62 +679,64 @@ Verify every release with SHA-256 checksums and live smoke checks.`
     function animateCursor() {
       rx += (mx - rx) * 0.18;
       ry += (my - ry) * 0.18;
-      cursorRing.style.left = `${rx}px`;
-      cursorRing.style.top = `${ry}px`;
+      cursorRing.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) translate(-50%, -50%)`;
       requestAnimationFrame(animateCursor);
     }
     requestAnimationFrame(animateCursor);
   }
 
-  // --- 10. Subtle Ambient Constellation Background ---
+  // --- 10. Subtle Ambient Constellation Background (Deferred) ---
   const bgCanvas = document.getElementById('bg-constellation');
   if (bgCanvas && !prefersReducedMotion) {
-    const bCtx = bgCanvas.getContext('2d');
-    let bNodes = [];
-    function resizeBg() {
-      bgCanvas.width = window.innerWidth;
-      bgCanvas.height = window.innerHeight;
-      const count = Math.min(40, Math.floor((bgCanvas.width * bgCanvas.height) / 36000));
-      bNodes = Array.from({ length: count }, () => ({
-        x: Math.random() * bgCanvas.width,
-        y: Math.random() * bgCanvas.height,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25
-      }));
-    }
-    resizeBg();
-    window.addEventListener('resize', resizeBg);
+    const startConstellation = () => {
+      const bCtx = bgCanvas.getContext('2d');
+      let bNodes = [];
+      function resizeBg() {
+        bgCanvas.width = window.innerWidth;
+        bgCanvas.height = window.innerHeight;
+        const count = Math.min(34, Math.floor((bgCanvas.width * bgCanvas.height) / 42000));
+        bNodes = Array.from({ length: count }, () => ({
+          x: Math.random() * bgCanvas.width,
+          y: Math.random() * bgCanvas.height,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25
+        }));
+      }
+      resizeBg();
+      window.addEventListener('resize', resizeBg);
 
-    function drawBg() {
-      bCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-      const rgb = getThemeAccentRgb();
-      for (let i = 0; i < bNodes.length; i++) {
-        const a = bNodes[i];
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > bgCanvas.width) a.vx *= -1;
-        if (a.y < 0 || a.y > bgCanvas.height) a.vy *= -1;
+      function drawBg() {
+        bCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+        const rgb = getThemeAccentRgb();
+        for (let i = 0; i < bNodes.length; i++) {
+          const a = bNodes[i];
+          a.x += a.vx;
+          a.y += a.vy;
+          if (a.x < 0 || a.x > bgCanvas.width) a.vx *= -1;
+          if (a.y < 0 || a.y > bgCanvas.height) a.vy *= -1;
 
-        bCtx.beginPath();
-        bCtx.arc(a.x, a.y, 1.4, 0, Math.PI * 2);
-        bCtx.fillStyle = `rgba(${rgb}, 0.35)`;
-        bCtx.fill();
+          bCtx.beginPath();
+          bCtx.arc(a.x, a.y, 1.4, 0, Math.PI * 2);
+          bCtx.fillStyle = `rgba(${rgb}, 0.35)`;
+          bCtx.fill();
 
-        for (let j = i + 1; j < bNodes.length; j++) {
-          const b = bNodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 130) {
-            bCtx.beginPath();
-            bCtx.moveTo(a.x, a.y);
-            bCtx.lineTo(b.x, b.y);
-            bCtx.strokeStyle = `rgba(${rgb}, ${(1 - d / 130) * 0.12})`;
-            bCtx.stroke();
+          for (let j = i + 1; j < bNodes.length; j++) {
+            const b = bNodes[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 130) {
+              bCtx.beginPath();
+              bCtx.moveTo(a.x, a.y);
+              bCtx.lineTo(b.x, b.y);
+              bCtx.strokeStyle = `rgba(${rgb}, ${(1 - d / 130) * 0.12})`;
+              bCtx.stroke();
+            }
           }
         }
+        requestAnimationFrame(drawBg);
       }
       requestAnimationFrame(drawBg);
-    }
-    requestAnimationFrame(drawBg);
+    };
+    setTimeout(startConstellation, 300);
   }
 
   // --- 11. Apply i18n ---
@@ -803,18 +798,23 @@ Verify every release with SHA-256 checksums and live smoke checks.`
   updateClocks();
   setInterval(updateClocks, 1000);
 
-  // --- 13. Meteors Spawner ---
+  // --- 13. Meteors Spawner (Deferred) ---
   const meteorsLayer = document.getElementById('meteors-layer');
   if (meteorsLayer && !prefersReducedMotion) {
-    for (let i = 0; i < 14; i++) {
-      const m = document.createElement('span');
-      m.className = 'meteor';
-      m.style.left = `${Math.floor(Math.random() * 110)}%`;
-      m.style.top = `${Math.floor(Math.random() * 45) - 10}%`;
-      m.style.setProperty('--mdur', `${(3.8 + Math.random() * 4.2).toFixed(2)}s`);
-      m.style.setProperty('--mdel', `${(-Math.random() * 6).toFixed(2)}s`);
-      meteorsLayer.appendChild(m);
-    }
+    setTimeout(() => {
+      const meteorCount = window.innerWidth < 768 ? 6 : 12;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < meteorCount; i++) {
+        const m = document.createElement('span');
+        m.className = 'meteor';
+        m.style.left = `${Math.floor(Math.random() * 110)}%`;
+        m.style.top = `${Math.floor(Math.random() * 45) - 10}%`;
+        m.style.setProperty('--mdur', `${(3.8 + Math.random() * 4.2).toFixed(2)}s`);
+        m.style.setProperty('--mdel', `${(-Math.random() * 6).toFixed(2)}s`);
+        frag.appendChild(m);
+      }
+      meteorsLayer.appendChild(frag);
+    }, 250);
   }
 
   // --- 14. Activity Heatmap (70 cells) ---
@@ -1334,12 +1334,16 @@ Verify every release with SHA-256 checksums and live smoke checks.`
   }
 
   document.querySelectorAll('.project-card').forEach((card) => {
-    card.addEventListener('click', () => openProjectModal(card.dataset.project));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openProjectModal(card.dataset.project);
-      }
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.mini-btn')) return;
+      openProjectModal(card.dataset.project);
+    });
+  });
+
+  document.querySelectorAll('.case-trigger-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openProjectModal(btn.dataset.openCase);
     });
   });
 
